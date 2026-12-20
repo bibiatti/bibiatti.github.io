@@ -1,16 +1,11 @@
 <!doctype html>
 <!--
-  PORTFOLIO PROFISSIONAL - Consultoria Freela (Dev em Dobro)
-  Pagina pronta pro aluno publicar como seu portfolio/cartao de visitas.
-  Self-contained: depende so das fontes Google (Bricolage Grotesque + Manrope).
-  Sem build, sem JS externo, sem framework. Funciona aberto direto (file://) e publicado.
-
-  COMO PERSONALIZAR (Ctrl+F):
-    [SEU NOME]     -> seu nome
-    [SUA CIDADE]   -> sua cidade
-    SEU_WHATSAPP   -> seu numero so com numeros (ex: 5585999998888)
-    [SEU EMAIL]    -> seu e-mail
-  Guias completos: _GUIA-personalizar.md e _GUIA-publicar-github-pages.md
+  biancaatti.com · landing para clínicas
+  HTML estático, sem build. Depende só das fontes Google e do CSS de ícones Phosphor (unpkg).
+  Sistema visual:
+    - Cor: um acento (esmeralda), neutros esverdeados. Tema claro e escuro via prefers-color-scheme.
+    - Cantos: interativos em pílula (999px); superfícies 20px; imagens dentro de superfícies 12px.
+    - Movimento: só transform/opacity, desligado em prefers-reduced-motion.
 -->
 <html lang="pt-BR">
   <head>
@@ -21,2949 +16,743 @@
       name="description"
       content="Organizo o WhatsApp, o agendamento e as confirmações de clínicas e consultórios para que nenhum paciente desista por esperar resposta."
     />
-    <meta name="theme-color" content="var(--emerald-600)" />
-    <!-- Open Graph / WhatsApp / Social Media Preview -->
+    <meta name="theme-color" content="#0b6b5b" />
+    <meta name="color-scheme" content="light dark" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://bibiatti.github.io/" />
-    <meta
-      property="og:title"
-      content="Bianca Atti | Atendimento de clínica que responde na hora"
-    />
+    <meta property="og:title" content="Bianca Atti | Atendimento de clínica que responde na hora" />
     <meta
       property="og:description"
       content="Organizo o WhatsApp, o agendamento e as confirmações de clínicas e consultórios para que nenhum paciente desista por esperar resposta."
     />
-    <meta
-      property="og:image"
-      content="https://bibiatti.github.io/images/foto-bianca.jpg"
-    />
+    <meta property="og:image" content="https://bibiatti.github.io/images/foto-bianca.jpg" />
     <meta property="og:image:width" content="800" />
     <meta property="og:image:height" content="800" />
     <meta property="og:site_name" content="Bianca Atti" />
-
-    <!-- Twitter Cards -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:url" content="https://bibiatti.github.io/" />
-    <meta
-      name="twitter:title"
-      content="Bianca Atti | Atendimento de clínica que responde na hora"
-    />
+    <meta name="twitter:title" content="Bianca Atti | Atendimento de clínica que responde na hora" />
     <meta
       name="twitter:description"
       content="Organizo o WhatsApp, o agendamento e as confirmações de clínicas e consultórios para que nenhum paciente desista por esperar resposta."
     />
-    <meta
-      name="twitter:image"
-      content="https://bibiatti.github.io/images/foto-bianca.jpg"
-    />
+    <meta name="twitter:image" content="https://bibiatti.github.io/images/foto-bianca.jpg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Manrope:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <link
-      rel="preload"
-      as="image"
-      href="images/webp/foto-bianca.webp"
-      type="image/webp"
-    />
+    <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css" />
     <link
       rel="icon"
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b6b5b'/%3E%3Ctext x='16' y='23' font-family='sans-serif' font-size='20' font-weight='800' fill='%23ffffff' text-anchor='middle'%3EB%3C/text%3E%3C/svg%3E"
     />
     <style>
-
       :root {
-        --emerald-600: #0b6b5b;
-        --emerald-900: #073d34;
-        --surface-dark: #0d1b16;
-        --text-muted: #4c5c56;
-        --text-light-muted: #cdd8d2;
-        --border-light: #e6ebe8;
-        --bg-footer: #0b141a;
-        --bg-subtle: #f4f7f5;
+        --bg: #fbfcfb;
+        --surface: #ffffff;
+        --tint: #f1f6f3;
+        --tint-2: #e4f1ec;
+        --ink: #0f1f1a;
+        --body: #43534d;
+        --muted: #5b6b65;
+        --line: #e1e9e5;
+        --accent: #0b6b5b;
+        --accent-strong: #073d34;
+        --accent-ink: #ffffff;
+        --accent-soft: #e4f1ec;
+        --chat-bg: #ece5dd;
+        --bubble-in: #ffffff;
+        --bubble-out: #d9fdd3;
+        --bubble-ink: #111b21;
+        --shadow: 0 30px 70px -36px rgba(7, 61, 52, 0.45);
+        --shadow-sm: 0 10px 30px -18px rgba(7, 61, 52, 0.35);
+        --display: "Bricolage Grotesque", system-ui, sans-serif;
+        --text: "Manrope", system-ui, sans-serif;
+        --r-surface: 20px;
+        --r-media: 12px;
+        --ease: cubic-bezier(0.16, 1, 0.3, 1);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0b1411;
+          --surface: #111d19;
+          --tint: #13211c;
+          --tint-2: #162c25;
+          --ink: #eef4f1;
+          --body: #bccbc5;
+          --muted: #98a8a1;
+          --line: #21342e;
+          --accent: #4cc3a3;
+          --accent-strong: #8ee0c8;
+          --accent-ink: #052019;
+          --accent-soft: #163029;
+          --chat-bg: #0b141a;
+          --bubble-in: #1f2c33;
+          --bubble-out: #005c4b;
+          --bubble-ink: #e9edef;
+          --shadow: 0 30px 70px -36px rgba(0, 0, 0, 0.7);
+          --shadow-sm: 0 10px 30px -18px rgba(0, 0, 0, 0.6);
+        }
       }
 
-      * {
-        box-sizing: border-box;
-      }
-      html {
-        scroll-behavior: smooth;
-      }
+      *, *::before, *::after { box-sizing: border-box; }
+      html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+      @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
       body {
         margin: 0;
+        background: var(--bg);
+        color: var(--body);
+        font-family: var(--text);
+        font-size: 17px;
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
       }
-      a {
-        color: var(--emerald-600);
-        text-decoration: none;
+      img { max-width: 100%; display: block; }
+      a { color: inherit; text-decoration: none; }
+      h1, h2, h3 { font-family: var(--display); color: var(--ink); margin: 0; letter-spacing: -0.025em; }
+      h2 { font-size: clamp(2rem, 3.4vw, 2.75rem); line-height: 1.08; font-weight: 800; }
+      h3 { font-size: 1.2rem; line-height: 1.3; font-weight: 700; letter-spacing: -0.01em; }
+      p { margin: 0; }
+      .wrap { max-width: 1180px; margin: 0 auto; padding: 0 28px; }
+      .section { padding: 112px 0; }
+      .lead { font-size: 1.125rem; max-width: 60ch; }
+      .nw { white-space: nowrap; }
+      .skip { position: absolute; left: -999px; top: 8px; background: var(--accent); color: var(--accent-ink); padding: 10px 16px; border-radius: 999px; z-index: 100; }
+      .skip:focus { left: 12px; }
+      :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+
+      /* Botões: pílula. Um rótulo por intenção. */
+      .btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+        min-height: 52px; padding: 0 26px; border-radius: 999px;
+        font-family: var(--text); font-weight: 700; font-size: 16px; white-space: nowrap;
+        border: 1px solid transparent; cursor: pointer;
+        transition: transform 0.25s var(--ease), background-color 0.25s, box-shadow 0.25s, border-color 0.25s;
       }
-      a:hover {
-        color: var(--emerald-900);
+      .btn i { font-size: 20px; }
+      .btn:active { transform: translateY(1px) scale(0.98); }
+      .btn-primary { background: var(--accent); color: var(--accent-ink); box-shadow: var(--shadow-sm); }
+      .btn-primary:hover { background: var(--accent-strong); color: var(--accent-ink); }
+      .btn-ghost { background: transparent; color: var(--ink); border-color: var(--line); }
+      .btn-ghost:hover { border-color: var(--accent); }
+      .btn-inverse { background: #ffffff; color: #073d34; }
+      .btn-inverse:hover { background: #e4f1ec; }
+      .btn-sm { min-height: 42px; padding: 0 18px; font-size: 15px; }
+      .link-arrow { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; color: var(--accent); }
+      .link-arrow i { transition: transform 0.25s var(--ease); }
+      .case:hover .link-arrow i { transform: translate(2px, -2px); }
+
+      /* Cabeçalho */
+      .site-header {
+        position: sticky; top: 0; z-index: 40;
+        background: color-mix(in srgb, var(--bg) 86%, transparent);
+        backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--line);
       }
-      a:focus-visible,
-      button:focus-visible {
-        outline: 2px solid var(--emerald-600);
-        outline-offset: 3px;
-        border-radius: 4px;
+      .site-header .wrap { height: 68px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+      .brand { font-family: var(--display); font-weight: 800; font-size: 20px; color: var(--ink); letter-spacing: -0.02em; }
+      .nav { display: flex; align-items: center; gap: 28px; }
+      .nav a.nav-link { font-weight: 600; font-size: 15px; color: var(--muted); transition: color 0.2s; }
+      .nav a.nav-link:hover { color: var(--ink); }
+
+      /* Topo */
+      .hero { padding: 72px 0 88px; background: radial-gradient(900px 480px at 85% 10%, var(--tint-2), transparent 70%); }
+      .hero-grid { display: grid; grid-template-columns: 1.12fr 0.88fr; gap: 64px; align-items: center; }
+      .eyebrow { display: inline-block; font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+      .hero h1 { margin-top: 18px; font-size: clamp(2.3rem, 3.7vw, 3.1rem); line-height: 1.04; font-weight: 800; letter-spacing: -0.035em; }
+      .hero h1 span { color: var(--accent); }
+      .hero .lead { margin-top: 22px; max-width: 46ch; }
+      .hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
+
+      /* Celular com a conversa */
+      .phone {
+        position: relative; width: min(360px, 100%); margin: 0 auto;
+        border-radius: 44px; padding: 12px; background: #0f1f1a;
+        box-shadow: var(--shadow), inset 0 0 0 1px rgba(255, 255, 255, 0.06);
       }
-      h1,
-      h2,
-      h3 {
-        text-wrap: balance;
-      }
-      p {
-        text-wrap: pretty;
-      }
-      ::selection {
-        background: #b8efd6;
-      }
-      img {
-        display: block;
-        max-width: 100%;
+      .phone-screen { border-radius: 34px; overflow: hidden; background: var(--chat-bg); }
+      .chat-top { display: flex; align-items: center; gap: 12px; padding: 18px 18px 14px; background: #075e54; color: #fff; }
+      .chat-avatar { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; background: #e4f1ec; color: #075e54; font-family: var(--display); font-weight: 800; }
+      .chat-name { font-weight: 700; font-size: 15px; line-height: 1.2; }
+      .chat-status { font-size: 12.5px; opacity: 0.85; }
+      .chat-body { display: flex; flex-direction: column; gap: 8px; padding: 18px 14px 20px; min-height: 360px; }
+      .chat-day { align-self: center; font-size: 11.5px; font-weight: 700; color: #54656f; background: #fff; padding: 4px 10px; border-radius: 8px; margin-bottom: 4px; }
+      @media (prefers-color-scheme: dark) { .chat-day { background: #182229; color: #8696a0; } }
+      .bubble { max-width: 82%; padding: 8px 12px 6px; border-radius: 12px; font-size: 14.5px; line-height: 1.4; color: var(--bubble-ink); box-shadow: 0 1px 1px rgba(0, 0, 0, 0.08); }
+      .bubble small { display: block; text-align: right; font-size: 11px; opacity: 0.6; margin-top: 2px; }
+      .bubble.in { align-self: flex-start; background: var(--bubble-in); border-top-left-radius: 4px; }
+      .bubble.out { align-self: flex-end; background: var(--bubble-out); border-top-right-radius: 4px; }
+      .chat-note { align-self: center; margin-top: 10px; font-size: 12.5px; font-weight: 700; color: #fff; background: #075e54; padding: 6px 12px; border-radius: 999px; text-align: center; }
+      @media (prefers-reduced-motion: no-preference) {
+        .chat-body > * { opacity: 0; transform: translateY(8px); animation: bubbleIn 0.5s var(--ease) forwards; }
+        .chat-body > :nth-child(1) { animation-delay: 0.2s; }
+        .chat-body > :nth-child(2) { animation-delay: 0.6s; }
+        .chat-body > :nth-child(3) { animation-delay: 1.3s; }
+        .chat-body > :nth-child(4) { animation-delay: 2s; }
+        .chat-body > :nth-child(5) { animation-delay: 2.7s; }
+        .chat-body > :nth-child(6) { animation-delay: 3.3s; }
+        @keyframes bubbleIn { to { opacity: 1; transform: none; } }
       }
 
-      @keyframes bubbleIn {
-        from {
-          opacity: 0;
-          transform: translateY(14px) scale(0.97);
-        }
-        to {
-          opacity: 1;
-          transform: none;
-        }
+      /* Faixa de garantias, logo abaixo do topo */
+      .assurance { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: var(--surface); }
+      .assurance ul { list-style: none; margin: 0 auto; padding: 0 28px; display: grid; grid-template-columns: repeat(3, 1fr); }
+      .assurance li { display: flex; align-items: center; gap: 14px; padding: 26px 28px; font-weight: 600; color: var(--ink); font-size: 15.5px; }
+      .assurance li:first-child { padding-left: 0; }
+      .assurance li + li { border-left: 1px solid var(--line); }
+      .assurance i { font-size: 26px; color: var(--accent); flex: none; }
+
+      /* Problema: pares hoje x depois */
+      .problem { background: var(--tint); }
+      .problem-head { max-width: 760px; }
+      .problem-head p { margin-top: 18px; }
+      .pairs { margin-top: 56px; display: grid; gap: 14px; }
+      .pairs-labels, .pair { display: grid; grid-template-columns: 1fr 48px 1fr; align-items: center; gap: 18px; }
+      .pairs-labels { font-weight: 700; font-size: 14px; color: var(--muted); padding: 0 28px; }
+      .pairs-labels span:last-child { color: var(--accent); }
+      .pair { background: var(--surface); border-radius: var(--r-surface); padding: 24px 28px; border: 1px solid var(--line); }
+      .pair p { color: var(--ink); font-weight: 500; }
+      .pair .before { color: var(--muted); font-weight: 500; }
+      .pair .arrow { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); font-size: 18px; }
+
+      /* Como funciona: título fixo + momentos */
+      .how-grid { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 80px; align-items: start; }
+      .how-head { position: sticky; top: 120px; }
+      .how-head p { margin-top: 18px; }
+      .moments { display: grid; gap: 22px; }
+      .moment { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: center; padding: 30px; border-radius: var(--r-surface); background: var(--surface); border: 1px solid var(--line); }
+      .moment-icon { width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); font-size: 24px; margin-bottom: 18px; }
+      .moment p { margin-top: 8px; }
+      .mini-chat { background: var(--chat-bg); border-radius: var(--r-media); padding: 16px; display: flex; flex-direction: column; gap: 8px; }
+      .mini-chat .bubble { max-width: 92%; font-size: 13.5px; }
+      .mini-chat .pill { align-self: center; font-size: 12px; font-weight: 700; color: #075e54; background: #d7f0e6; padding: 6px 12px; border-radius: 999px; display: inline-flex; gap: 6px; align-items: center; }
+      @media (prefers-color-scheme: dark) { .mini-chat .pill { background: #103f35; color: #9ee6cf; } }
+
+      /* Raio-x: grade irregular */
+      .bento { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; }
+      .cell { border-radius: var(--r-surface); padding: 30px; background: var(--surface); border: 1px solid var(--line); }
+      .cell i.cell-icon { font-size: 28px; color: var(--accent); }
+      .cell h3 { margin-top: 18px; }
+      .cell p { margin-top: 8px; font-size: 15.5px; }
+      .cell-main {
+        grid-column: span 4; grid-row: span 2; display: flex; flex-direction: column; justify-content: space-between; gap: 32px;
+        background: linear-gradient(150deg, #0b6b5b 0%, #073d34 100%); border: 0; padding: 44px;
       }
-      @keyframes floatY {
-        0%,
-        100% {
-          transform: translateY(0);
-        }
-        50% {
-          transform: translateY(-8px);
-        }
+      .cell-main h2 { color: #ffffff; max-width: 16ch; margin-top: 22px; }
+      .cell-main p { margin-top: 18px; color: #d3e8df; font-size: 17px; max-width: 52ch; }
+      .cell-main .tag { display: inline-block; font-size: 13px; font-weight: 700; color: #073d34; background: #b8efd6; padding: 6px 12px; border-radius: 999px; }
+      .cell-side { grid-column: span 2; }
+      .cell-wide { grid-column: span 3; }
+      .cell-tinted { background: var(--tint-2); border-color: transparent; }
+      .cell-health { display: grid; grid-template-columns: auto 1fr; gap: 18px; align-items: start; }
+      .cell-health > i { font-size: 34px; color: var(--accent); }
+      .cell-health h3 { margin-top: 0; }
+
+      /* Casos */
+      .cases-head { max-width: 700px; }
+      .cases-head p { margin-top: 18px; }
+      .cases { margin-top: 52px; display: grid; grid-template-columns: 7fr 5fr; gap: 20px; }
+      .case { border-radius: var(--r-surface); background: var(--surface); border: 1px solid var(--line); overflow: hidden; display: flex; flex-direction: column; transition: transform 0.35s var(--ease), box-shadow 0.35s; }
+      .case:hover { transform: translateY(-4px); box-shadow: var(--shadow-sm); }
+      .case-media { margin: 14px 14px 0; border-radius: var(--r-media); overflow: hidden; background: var(--tint); aspect-ratio: 16 / 10; }
+      .case-media img { width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform 0.6s var(--ease); }
+      .case:hover .case-media img { transform: scale(1.03); }
+      .case-body { padding: 24px 28px 28px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+      .case-kind { font-size: 14px; font-weight: 700; color: var(--accent); }
+      .case-body .link-arrow { margin-top: auto; padding-top: 10px; }
+      .demo {
+        grid-column: 1 / -1; display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 36px; align-items: center;
+        border-radius: var(--r-surface); background: var(--tint); padding: 18px; border: 1px solid var(--line);
       }
-      @keyframes softglow {
-        0%,
-        100% {
-          opacity: 0.3;
-        }
-        50% {
-          opacity: 0.65;
-        }
+      .demo .case-media { margin: 0; aspect-ratio: 16 / 9; }
+      .demo-body { padding: 12px 18px 12px 0; display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
+      .demo-body .btn { margin-top: 10px; }
+
+      /* Processo: linha do tempo */
+      .process { background: var(--tint); }
+      .timeline { list-style: none; margin: 56px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; position: relative; }
+      .timeline::before { content: ""; position: absolute; top: 27px; left: 28px; right: 28px; height: 2px; background: linear-gradient(90deg, var(--accent), var(--line)); }
+      .timeline li { position: relative; }
+      .timeline .node { width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; background: var(--surface); border: 2px solid var(--accent); color: var(--accent); font-size: 24px; position: relative; }
+      .timeline h3 { margin-top: 26px; }
+      .timeline p { margin-top: 8px; max-width: 32ch; }
+
+      /* Sobre */
+      .about-grid { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 72px; align-items: center; }
+      .about-photo { border-radius: var(--r-surface); overflow: hidden; aspect-ratio: 4 / 5; background: var(--tint); box-shadow: var(--shadow); }
+      .about-photo img { width: 100%; height: 100%; object-fit: cover; }
+      .about-text p { margin-top: 18px; max-width: 54ch; }
+      .about-text .btn { margin-top: 32px; }
+
+      /* Chamada final */
+      .final { padding: 120px 0; text-align: center; background: radial-gradient(700px 360px at 50% 100%, var(--tint-2), transparent 70%); }
+      .final h2 { max-width: 24ch; margin: 0 auto; }
+      .final p { margin: 20px auto 0; max-width: 52ch; }
+      .final .btn { margin-top: 34px; }
+
+      /* Rodapé */
+      .site-footer { border-top: 1px solid var(--line); padding: 48px 0 40px; font-size: 15px; }
+      .footer-grid { display: flex; justify-content: space-between; gap: 32px; flex-wrap: wrap; }
+      .footer-grid p { margin-top: 10px; max-width: 42ch; color: var(--muted); }
+      .footer-links { display: flex; gap: 48px; }
+      .footer-links div { display: flex; flex-direction: column; gap: 8px; }
+      .footer-links strong { color: var(--ink); font-size: 14px; }
+      .footer-links a, .footer-links span { color: var(--muted); }
+      .footer-links a:hover { color: var(--accent); }
+      .copy { margin-top: 36px; color: var(--muted); font-size: 14px; }
+
+      /* Botão flutuante */
+      .wa-float {
+        position: fixed; right: 22px; bottom: 22px; z-index: 30;
+        width: 58px; height: 58px; border-radius: 50%; display: grid; place-items: center;
+        background: var(--accent); color: var(--accent-ink); font-size: 30px; box-shadow: var(--shadow-sm);
+        transition: transform 0.3s var(--ease);
+      }
+      .wa-float:hover { transform: translateY(-3px); }
+
+      /* Modal do exemplo */
+      dialog.demo-modal { width: min(1200px, 94vw); height: min(820px, 90dvh); padding: 0; border: 0; border-radius: var(--r-surface); background: var(--surface); color: var(--body); overflow: hidden; }
+      dialog.demo-modal::backdrop { background: rgba(5, 20, 16, 0.6); backdrop-filter: blur(4px); }
+      .modal-bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 16px 12px 22px; border-bottom: 1px solid var(--line); }
+      .modal-bar strong { color: var(--ink); font-family: var(--display); }
+      .modal-actions { display: flex; gap: 8px; }
+      .icon-btn { width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; border: 1px solid var(--line); background: transparent; color: var(--ink); font-size: 18px; cursor: pointer; }
+      .icon-btn:hover { border-color: var(--accent); }
+      dialog.demo-modal iframe { width: 100%; height: calc(100% - 67px); border: 0; background: #fff; }
+
+      /* Entrada ao rolar */
+      @media (prefers-reduced-motion: no-preference) {
+        .js .reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.8s var(--ease), transform 0.8s var(--ease); transition-delay: calc(var(--i, 0) * 90ms); }
+        .js .reveal.visible { opacity: 1; transform: none; }
       }
 
-      /* hover & active polish */
-      .hv-wa {
-        transition:
-          background 0.25s cubic-bezier(0.16, 1, 0.3, 1),
-          transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
-          box-shadow 0.25s ease;
+      /* Tablet */
+      @media (max-width: 960px) {
+        .hero-grid, .how-grid, .about-grid { grid-template-columns: 1fr; gap: 48px; }
+        .how-head { position: static; }
+        .bento { grid-template-columns: 1fr 1fr; }
+        .cell-main { grid-column: 1 / -1; grid-row: auto; padding: 32px; }
+        .cell-side, .cell-wide { grid-column: span 1; }
+        .cases { grid-template-columns: 1fr; }
+        .demo { grid-template-columns: 1fr; }
+        .demo-body { padding: 4px 10px 14px; }
+        .about-photo { max-width: 420px; }
       }
-      .hv-wa:hover {
-        background: var(--emerald-900) !important;
-        transform: translateY(-2px);
-        box-shadow: 0 10px 24px -8px rgba(11, 107, 91, 0.8) !important;
-      }
-      .hv-wa:active {
-        transform: translateY(0) scale(0.98);
-      }
-
-      .hv-primary {
-        transition:
-          background 0.25s cubic-bezier(0.16, 1, 0.3, 1),
-          transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
-          box-shadow 0.25s ease;
-      }
-      .hv-primary:hover {
-        background: var(--emerald-900) !important;
-        transform: translateY(-2px);
-        box-shadow: 0 16px 36px -12px rgba(11, 107, 91, 0.9) !important;
-      }
-      .hv-primary:active {
-        transform: translateY(0) scale(0.98);
-      }
-
-      .hv-ghost {
-        transition:
-          border-color 0.25s ease,
-          color 0.25s ease,
-          transform 0.25s ease,
-          background 0.25s ease;
-      }
-      .hv-ghost:hover {
-        border-color: var(--emerald-600) !important;
-        color: var(--emerald-600) !important;
-        background: #f4fbf8 !important;
-        transform: translateY(-2px);
-      }
-      .hv-ghost:active {
-        transform: translateY(0) scale(0.98);
-      }
-
-      .hv-card {
-        transition:
-          transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
-          box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1),
-          border-color 0.3s ease;
-      }
-      .hv-card:hover {
-        transform: translateY(-5px);
-        border-color: var(--emerald-600) !important;
-        box-shadow: 0 20px 40px -20px rgba(11, 107, 91, 0.22) !important;
-      }
-
-      .hv-lift {
-        transition:
-          transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
-          box-shadow 0.25s ease;
-      }
-      .hv-lift:hover {
-        transform: translateY(-3px);
-        box-shadow: 0 20px 40px -12px rgba(37, 211, 102, 0.5) !important;
-      }
-      .hv-lift:active {
-        transform: translateY(0) scale(0.98);
-      }
-
-      .hv-white:hover {
-        color: #fff !important;
-      }
-      /* Featured service card: override hv-card border hover with a visible light border */
-      .svc-featured.hv-card:hover {
-        border-color: rgba(255,255,255,0.3) !important;
-      }
-
-      /* Project card thumbnail overlay: animate on hover */
-      .proj-thumb-overlay {
-        transition: background 0.25s ease;
-      }
-      .proj-thumb-wrap:hover .proj-thumb-overlay {
-        background: rgba(11,107,91,0.32) !important;
-      }
-
-      /* título rotativo (automações): todas as frases na mesma célula, largura = a maior */
-      .rot { display: inline-grid; color: var(--emerald-600); }
-      .rot > span { grid-area: 1 / 1; opacity: 0; transition: opacity 0.4s ease; }
-      .rot > span.on { opacity: 1; }
-      .sr-only {
-        position: absolute; width: 1px; height: 1px; overflow: hidden;
-        clip: rect(0 0 0 0); white-space: nowrap;
-      }
-
-      /* responsivo */
-      @media (max-width: 900px) {
-        .hero-grid {
-          grid-template-columns: 1fr !important;
-          gap: 44px !important;
-          padding: 52px 24px 64px !important;
-        }
-        .ad-grid,
-        .svc-grid,
-        .steps-grid,
-        .proj-grid,
-        .about-grid {
-          grid-template-columns: 1fr !important;
-        }
-        .h1-hero {
-          font-size: 40px !important;
-        }
-        .h2-big {
-          font-size: 32px !important;
-        }
-        .sec-pad {
-          padding: 64px 24px !important;
-        }
-        .about-photo {
-          max-width: 320px;
-        }
-      }
-      @media (max-width: 480px) {
-        .h1-hero {
-          font-size: 33px !important;
-        }
-        .h2-big {
-          font-size: 27px !important;
-        }
-        .cta-big {
-          font-size: 30px !important;
-        }
-      }
-      @media (max-width: 640px) {
-        header > div {
-          padding: 14px 16px !important;
-          gap: 10px !important;
-        }
-        .header-link {
-          display: none !important;
-        }
-        .header-cta {
-          padding: 9px 14px !important;
-          font-size: 14px !important;
-          gap: 7px !important;
-        }
-        .header-cta-full {
-          display: none !important;
-        }
-        .header-cta-short {
-          display: inline !important;
-        }
-      }
-      @media (prefers-reduced-motion: reduce) {
-        html {
-          scroll-behavior: auto;
-        }
-        * {
-          animation: none !important;
-        }
-        .hv-card,
-        .hv-primary,
-        .hv-lift {
-          transition: none !important;
-        }
-        .reveal { opacity: 1; transform: none; transition: none; }
-        .status-dot { animation: none; }
-        .step-num { opacity: 1; }
-        .step-num.popped { animation: none; opacity: 1; }
-        #cursor-dot, #cursor-ring { display: none; }
-        body { cursor: auto; }
-        .wa-float-greet { animation: none; }
-        .wa-float-label { max-width: 0; opacity: 0; }
-      }
-
-      /* ── DELIGHT ─────────────────────────────────────────────────────── */
-
-      /* Custom cursor */
-      body { cursor: none; }
-      #cursor-dot {
-        position: fixed;
-        top: 0; left: 0;
-        width: 10px; height: 10px;
-        border-radius: 50%;
-        background: var(--emerald-600);
-        pointer-events: none;
-        z-index: 99999;
-        transform: translate(-50%, -50%) scale(1);
-        transition: transform 0.18s cubic-bezier(0.16,1,0.3,1), opacity 0.2s;
-        mix-blend-mode: multiply;
-      }
-      #cursor-ring {
-        position: fixed;
-        top: 0; left: 0;
-        width: 34px; height: 34px;
-        border-radius: 50%;
-        border: 1.5px solid rgba(11,107,91,0.45);
-        pointer-events: none;
-        z-index: 99998;
-        transform: translate(-50%, -50%) scale(1);
-        transition: transform 0.35s cubic-bezier(0.16,1,0.3,1), opacity 0.3s;
-        opacity: 0.7;
-      }
-      .cursor-grow #cursor-dot  { transform: translate(-50%,-50%) scale(2.4); background: var(--emerald-900); }
-      .cursor-grow #cursor-ring { transform: translate(-50%,-50%) scale(1.6); opacity: 0.25; }
-      @media (hover: none) { #cursor-dot, #cursor-ring { display: none; } body { cursor: auto; } }
-
-      /* Scroll reveal */
-      .reveal {
-        opacity: 0;
-        transform: translateY(28px);
-        transition: opacity 0.6s cubic-bezier(0.16,1,0.3,1), transform 0.6s cubic-bezier(0.16,1,0.3,1);
-      }
-      .reveal.visible {
-        opacity: 1;
-        transform: none;
-      }
-      .reveal-delay-1 { transition-delay: 0.08s; }
-      .reveal-delay-2 { transition-delay: 0.16s; }
-      .reveal-delay-3 { transition-delay: 0.24s; }
-
-      /* Online pulse ring */
-      @keyframes pulse-ring {
-        0%   { box-shadow: 0 0 0 0 rgba(22,181,106,0.55); }
-        70%  { box-shadow: 0 0 0 7px rgba(22,181,106,0); }
-        100% { box-shadow: 0 0 0 0 rgba(22,181,106,0); }
-      }
-      .status-dot {
-        animation: pulse-ring 2.2s cubic-bezier(0.4,0,0.6,1) infinite;
-      }
-
-      /* Step number bounce */
-      @keyframes step-pop {
-        0%   { transform: scale(0.6); opacity: 0; }
-        65%  { transform: scale(1.18); }
-        85%  { transform: scale(0.94); }
-        100% { transform: scale(1); opacity: 1; }
-      }
-      .step-num { opacity: 0; }
-      .step-num.popped { animation: step-pop 0.55s cubic-bezier(0.16,1,0.3,1) both; }
-
-      /* About photo hover glow */
-      .about-photo {
-        transition: box-shadow 0.4s cubic-bezier(0.16,1,0.3,1);
-      }
-      .about-photo:hover {
-        box-shadow: 0 20px 40px -20px rgba(11,107,91,0.4),
-                    0 0 0 3px rgba(11,107,91,0.18),
-                    0 0 40px 0 rgba(11,107,91,0.14) !important;
-      }
-
-      /* WA float first-visit expansion */
-      @keyframes wa-greet {
-        0%   { max-width: 56px; }
-        15%  { max-width: 200px; }
-        75%  { max-width: 200px; }
-        100% { max-width: 56px; }
-      }
-      .wa-float-greet { animation: wa-greet 3.8s cubic-bezier(0.16,1,0.3,1) forwards; overflow: hidden; }
-      .wa-float-label { 
-        white-space: nowrap;
-        overflow: hidden;
-        display: inline-block;
-        max-width: 0;
-        opacity: 0;
-        transition: max-width 0.4s cubic-bezier(0.16,1,0.3,1), opacity 0.3s;
-      }
-      .wa-float-greet .wa-float-label { max-width: 140px; opacity: 1; transition-delay: 0.2s; }
-
-      .skip-link {
-        position: absolute;
-        top: -100px;
-        left: 0;
-        background: var(--emerald-600);
-        color: #fff;
-        padding: 12px 20px;
-        z-index: 9999;
-        transition: top 0.2s;
-        font-weight: 600;
-        text-decoration: none;
-      }
-      .skip-link:focus {
-        top: 0;
+      /* Celular */
+      @media (max-width: 767px) {
+        body { font-size: 16px; }
+        .wrap { padding: 0 20px; }
+        .section { padding: 76px 0; }
+        .hero { padding: 44px 0 64px; }
+        .nav .nav-link { display: none; }
+        .assurance ul { grid-template-columns: 1fr; padding: 0 20px; }
+        .assurance li, .assurance li:first-child { padding: 18px 0; }
+        .assurance li + li { border-left: 0; border-top: 1px solid var(--line); }
+        .pairs-labels { display: none; }
+        .pair { grid-template-columns: 1fr; gap: 12px; padding: 22px; }
+        .pair .arrow { transform: rotate(90deg); }
+        .moment { grid-template-columns: 1fr; padding: 24px; }
+        .bento { grid-template-columns: 1fr; }
+        .cell-side, .cell-wide { grid-column: auto; }
+        .cell-main { padding: 28px; }
+        .timeline { grid-template-columns: 1fr; gap: 32px; }
+        .timeline::before { top: 28px; bottom: 28px; left: 27px; right: auto; width: 2px; height: auto; background: linear-gradient(180deg, var(--accent), var(--line)); }
+        .timeline li { padding-left: 80px; }
+        .timeline .node { position: absolute; left: 0; top: 0; }
+        .timeline h3 { margin-top: 12px; }
+        .hero-ctas .btn { width: 100%; }
+        .final { padding: 84px 0; }
+        .footer-links { gap: 32px; }
       }
     </style>
   </head>
   <body>
-    <a href="#main-content" class="skip-link">Pular para o conteúdo principal</a>
-    <div
-      id="top"
-      style="
-        font-family: &quot;Manrope&quot;, system-ui, sans-serif;
-        color: #10201b;
-        background: #ffffff;
-        overflow-x: hidden;
-      "
-    >
-      <!-- HEADER -->
-      <header
-        style="
-          position: sticky;
-          top: 0;
-          z-index: 50;
-          background: rgba(255, 255, 255, 0.86);
-          backdrop-filter: blur(10px);
-          border-bottom: 1px solid #eceeed;
-        "
-      >
-        <div
-          style="
-            max-width: 1180px;
-            margin: 0 auto;
-            padding: 16px 28px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 20px;
-          "
-        >
+    <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+    <header class="site-header" id="top">
+      <div class="wrap">
+        <a href="#top" class="brand">Bianca Atti</a>
+        <nav class="nav" aria-label="Principal">
+          <a class="nav-link" href="#servicos">Como funciona</a>
+          <a class="nav-link" href="#automacoes">Raio-x</a>
+          <a class="nav-link" href="#projetos">Casos</a>
           <a
-            href="#top"
-            style="
-              font-family: &quot;Bricolage Grotesque&quot;, sans-serif;
-              font-weight: 800;
-              font-size: 20px;
-              letter-spacing: -0.02em;
-              color: #10201b;
-            "
-            >Bianca Atti</a
-          >
-          <nav style="display: flex; align-items: center; gap: 26px">
-            <a
-              href="#servicos"
-              class="header-link"
-              style="font-weight: 600; font-size: 15px; color: #43524d"
-              >Como funciona</a
-            >
-            <a
-              href="#projetos"
-              class="header-link"
-              style="font-weight: 600; font-size: 15px; color: #43524d"
-              >Casos</a
-            >
-            <a
-              href="https://wa.me/5551993663009?text=Oi%20Bianca%2C%20quero%20o%20Raio-x%20do%20atendimento%20da%20minha%20cl%C3%ADnica."
-              target="_blank"
-              rel="noopener"
-              class="hv-wa header-cta"
-              style="
-                display: inline-flex;
-                align-items: center;
-                gap: 9px;
-                background: var(--emerald-600);
-                color: #fff;
-                font-weight: 700;
-                font-size: 15px;
-                padding: 11px 20px;
-                border-radius: 999px;
-                box-shadow: 0 6px 18px -8px rgba(11, 107, 91, 0.7);
-                transition: background 0.2s;
-              "
-            >
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="#fff">
-                <path
-                  d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.82 11.82 0 018.413 3.488 11.82 11.82 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.85 9.85 0 001.599 5.283l-1 3.652 3.891-1.634zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.372-.025-.521-.074-.149-.669-1.611-.916-2.206-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.71.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.29.173-1.414z"
-                />
-              </svg>
-              <span class="header-cta-full">Pedir Raio-x grátis</span
-              ><span class="header-cta-short" style="display: none"
-                >Raio-x grátis</span
-              >
-            </a>
-          </nav>
-        </div>
-      </header>
-
-      <main id="main-content">
-      <!-- HERO -->
-      <section
-        style="
-          position: relative;
-          background: linear-gradient(180deg, #ffffff 0%, var(--bg-subtle) 100%);
-        "
-      >
-        <div
-          class="hero-grid"
-          style="
-            max-width: 1180px;
-            margin: 0 auto;
-            padding: 76px 28px 92px;
-            display: grid;
-            grid-template-columns: 1.05fr 0.95fr;
-            gap: 60px;
-            align-items: center;
-          "
-        >
-          <!-- left -->
-          <div>
-            <div
-              style="
-                display: inline-flex;
-                align-items: center;
-                gap: 8px;
-                background: #e4f1ec;
-                color: var(--emerald-600);
-                font-weight: 700;
-                font-size: 13px;
-                padding: 8px 14px;
-                border-radius: 999px;
-              "
-            >
-              <span
-                style="
-                  width: 7px;
-                  height: 7px;
-                  border-radius: 50%;
-                  background: #16b56a;
-                  box-shadow: 0 0 0 3px rgba(22, 181, 106, 0.2);
-                "
-              ></span>
-              Para clínicas e consultórios
-            </div>
-            <h1
-              class="h1-hero"
-              style="
-                font-family: &quot;Bricolage Grotesque&quot;, sans-serif;
-                font-weight: 800;
-                font-size: 56px;
-                line-height: 1.03;
-                letter-spacing: -0.03em;
-                margin: 22px 0 0;
-                color: var(--surface-dark);
-              "
-            >
-              Sua clínica respondendo paciente na hora.<span style="color: var(--emerald-600)"> E com menos faltas.</span>
-            </h1>
-            <p
-              style="
-                font-size: 18.5px;
-                line-height: 1.6;
-                color: #45554f;
-                max-width: 520px;
-                margin: 24px 0 0;
-              "
-            >
-              Organizo o WhatsApp, o agendamento e as confirmações da sua clínica para que <strong style="color: var(--surface-dark)">nenhum paciente desista por esperar resposta</strong>, sem sobrecarregar a recepção.
-            </p>
-            <div
-              style="
-                display: flex;
-                flex-wrap: wrap;
-                gap: 14px;
-                margin-top: 34px;
-              "
-            >
-              <a
-                href="https://wa.me/5551993663009?text=Oi%20Bianca%2C%20quero%20o%20Raio-x%20do%20atendimento%20da%20minha%20cl%C3%ADnica."
-                target="_blank"
-                rel="noopener"
-                class="hv-primary"
-                style="
-                  display: inline-flex;
-                  align-items: center;
-                  gap: 10px;
-                  background: var(--emerald-600);
-                  color: #fff;
-                  font-weight: 700;
-                  font-size: 16px;
-                  padding: 16px 26px;
-                  border-radius: 12px;
-                  box-shadow: 0 14px 30px -12px rgba(11, 107, 91, 0.8);
-                "
-              >
-                <svg width="19" height="19" viewBox="0 0 24 24" fill="#fff">
-                  <path
-                    d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.82 11.82 0 018.413 3.488 11.82 11.82 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.85 9.85 0 001.599 5.283l-1 3.652 3.891-1.634zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.372-.025-.521-.074-.149-.669-1.611-.916-2.206-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.71.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.29.173-1.414z"
-                  />
-                </svg>
-                Pedir meu Raio-x grátis
-              </a>
-              <a
-                href="#servicos" class="hv-ghost"
-                style="
-                  display: inline-flex;
-                  align-items: center;
-                  gap: 8px;
-                  background: #fff;
-                  color: var(--surface-dark);
-                  font-weight: 700;
-                  font-size: 16px;
-                  padding: 16px 24px;
-                  border-radius: 12px;
-                  border: 1.5px solid #d5ddd9;
-                "
-                >Ver como funciona</a
-              >
-            </div>
-            <div
-              style="
-                display: flex;
-                flex-wrap: wrap;
-                gap: 22px 30px;
-                margin-top: 38px;
-              "
-            >
-              <div
-                style="
-                  display: flex;
-                  align-items: center;
-                  gap: 9px;
-                  font-weight: 600;
-                  font-size: 14.5px;
-                  color: #3a4842;
-                "
-              >
-                <span style="color: var(--emerald-600)">✓</span> Responde a qualquer hora, até no fim de semana
-              </div>
-              <div
-                style="
-                  display: flex;
-                  align-items: center;
-                  gap: 9px;
-                  font-weight: 600;
-                  font-size: 14.5px;
-                  color: #3a4842;
-                "
-              >
-                <span style="color: var(--emerald-600)">✓</span> Sua equipe aprova o que foge do padrão
-              </div>
-              <div
-                style="
-                  display: flex;
-                  align-items: center;
-                  gap: 9px;
-                  font-weight: 600;
-                  font-size: 14.5px;
-                  color: #3a4842;
-                "
-              >
-                <span style="color: var(--emerald-600)">✓</span> Pronto em até 10 dias úteis
-              </div>
-            </div>
-          </div>
-
-          <!-- right: simulacao de conversa no whatsapp -->
-          <div
-            style="position: relative; display: flex; justify-content: center"
-          >
-            <div
-              style="
-                position: absolute;
-                inset: -8% -4% -4% -4%;
-                background: radial-gradient(
-                  60% 55% at 70% 30%,
-                  rgba(11, 107, 91, 0.22),
-                  transparent 70%
-                );
-                filter: blur(6px);
-                animation: softglow 5s ease-in-out infinite;
-              "
-            ></div>
-            <div
-              style="
-                position: relative;
-                width: min(340px, 86vw);
-                background: var(--bg-footer);
-                border-radius: 40px;
-                padding: 12px;
-                box-shadow:
-                  0 40px 80px -30px rgba(7, 61, 52, 0.55),
-                  0 0 0 1px rgba(0, 0, 0, 0.05);
-                animation: floatY 6s ease-in-out infinite;
-              "
-            >
-              <div
-                style="
-                  border-radius: 30px;
-                  overflow: hidden;
-                  background: #efe7dd;
-                "
-              >
-                <div
-                  style="
-                    display: flex;
-                    align-items: center;
-                    gap: 11px;
-                    background: #075e54;
-                    padding: 15px 16px 13px;
-                  "
-                >
-                  <div
-                    style="
-                      width: 40px;
-                      height: 40px;
-                      border-radius: 50%;
-                      background: var(--emerald-600);
-                      display: flex;
-                      align-items: center;
-                      justify-content: center;
-                      color: #fff;
-                      font-weight: 800;
-                      font-family: &quot;Bricolage Grotesque&quot;, sans-serif;
-                    "
-                  >
-                    S
-                  </div>
-                  <div style="flex: 1; min-width: 0">
-                    <div style="color: #fff; font-weight: 700; font-size: 15px">
-                      Seu Atendimento
-                    </div>
-                    <div
-                      style="
-                        color: #a9d8cf;
-                        font-size: 12px;
-                        display: flex;
-                        align-items: center;
-                        gap: 6px;
-                      "
-                    >
-                      online agora
-                    </div>
-                  </div>
-                  <svg
-                    width="20"
-                    height="20"
-                    viewBox="0 0 24 24"
-                    fill="#cfe9e3"
-                  >
-                    <path
-                      d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.02-.24 11.4 11.4 0 003.57.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1 11.4 11.4 0 00.57 3.57 1 1 0 01-.25 1.02l-2.2 2.2z"
-                    />
-                  </svg>
-                </div>
-                <div
-                  style="
-                    background: #efe7dd;
-                    padding: 18px 14px 14px;
-                    display: flex;
-                    flex-direction: column;
-                    gap: 9px;
-                    min-height: 320px;
-                  "
-                >
-                  <div
-                    style="
-                      align-self: center;
-                      background: #cfe4dc;
-                      color: #3f5b52;
-                      font-size: 11px;
-                      font-weight: 600;
-                      padding: 5px 12px;
-                      border-radius: 8px;
-                      animation: bubbleIn 0.5s ease both;
-                    "
-                  >
-                    HOJE
-                  </div>
-                  <div
-                    style="
-                      align-self: flex-start;
-                      max-width: 82%;
-                      background: #fff;
-                      color: var(--surface-dark);
-                      font-size: 14px;
-                      line-height: 1.4;
-                      padding: 9px 12px;
-                      border-radius: 4px 12px 12px 12px;
-                      box-shadow: 0 1px 1px rgba(0, 0, 0, 0.08);
-                      animation: bubbleIn 0.5s ease both;
-                      animation-delay: 0.3s;
-                    "
-                  >
-                    Oi! Vocês ainda estão atendendo hoje?
-                    <span
-                      style="
-                        display: block;
-                        text-align: right;
-                        font-size: 11px;
-                        color: #8a998f;
-                        margin-top: 3px;
-                      "
-                      >09:41</span
-                    >
-                  </div>
-                  <div
-                    style="
-                      align-self: flex-end;
-                      max-width: 84%;
-                      background: #d9fdd3;
-                      color: var(--surface-dark);
-                      font-size: 14px;
-                      line-height: 1.4;
-                      padding: 9px 12px;
-                      border-radius: 12px 4px 12px 12px;
-                      box-shadow: 0 1px 1px rgba(0, 0, 0, 0.08);
-                      animation: bubbleIn 0.5s ease both;
-                      animation-delay: 1s;
-                    "
-                  >
-                    Oi! 😊 Estamos sim. Quer que eu já reserve um horário pra
-                    você?
-                    <span
-                      style="
-                        display: block;
-                        text-align: right;
-                        font-size: 11px;
-                        color: #5aa77e;
-                        margin-top: 3px;
-                      "
-                      >09:41 ✓✓</span
-                    >
-                  </div>
-                  <div
-                    style="
-                      align-self: flex-start;
-                      max-width: 82%;
-                      background: #fff;
-                      color: var(--surface-dark);
-                      font-size: 14px;
-                      line-height: 1.4;
-                      padding: 9px 12px;
-                      border-radius: 4px 12px 12px 12px;
-                      box-shadow: 0 1px 1px rgba(0, 0, 0, 0.08);
-                      animation: bubbleIn 0.5s ease both;
-                      animation-delay: 1.7s;
-                    "
-                  >
-                    Pode ser 15h?
-                    <span
-                      style="
-                        display: block;
-                        text-align: right;
-                        font-size: 11px;
-                        color: #8a998f;
-                        margin-top: 3px;
-                      "
-                      >09:42</span
-                    >
-                  </div>
-                  <div
-                    style="
-                      align-self: flex-end;
-                      max-width: 84%;
-                      background: #d9fdd3;
-                      color: var(--surface-dark);
-                      font-size: 14px;
-                      line-height: 1.4;
-                      padding: 9px 12px;
-                      border-radius: 12px 4px 12px 12px;
-                      box-shadow: 0 1px 1px rgba(0, 0, 0, 0.08);
-                      animation: bubbleIn 0.5s ease both;
-                      animation-delay: 2.4s;
-                    "
-                  >
-                    Fechado! Agendei às 15h e te mando um lembrete mais tarde 👍
-                    <span
-                      style="
-                        display: block;
-                        text-align: right;
-                        font-size: 11px;
-                        color: #5aa77e;
-                        margin-top: 3px;
-                      "
-                      >09:42 ✓✓</span
-                    >
-                  </div>
-                  <div
-                    style="
-                      align-self: center;
-                      margin-top: 4px;
-                      background: var(--emerald-600);
-                      color: #fff;
-                      font-size: 12px;
-                      font-weight: 700;
-                      padding: 6px 13px;
-                      border-radius: 999px;
-                      animation: bubbleIn 0.5s ease both;
-                      animation-delay: 3s;
-                    "
-                  >
-                    paciente respondido em 4 segundos, às 22h de um sábado
-                  </div>
-                </div>
-                <div
-                  style="
-                    display: flex;
-                    align-items: center;
-                    gap: 8px;
-                    background: #efe7dd;
-                    padding: 10px 12px 12px;
-                  "
-                >
-                  <div
-                    style="
-                      flex: 1;
-                      background: #fff;
-                      border-radius: 999px;
-                      padding: 10px 14px;
-                      color: var(--text-muted);
-                      font-size: 13px;
-                    "
-                  >
-                    Mensagem
-                  </div>
-                  <div
-                    style="
-                      width: 40px;
-                      height: 40px;
-                      border-radius: 50%;
-                      background: var(--emerald-600);
-                      display: flex;
-                      align-items: center;
-                      justify-content: center;
-                    "
-                  >
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="#fff">
-                      <path d="M2 21l21-9L2 3v7l15 2-15 2z" />
-                    </svg>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ANTES x DEPOIS -->
-      <section style="background: var(--surface-dark); color: #fff">
-        <div
-          class="sec-pad"
-          style="max-width: 1180px; margin: 0 auto; padding: 88px 28px"
-        >
-          <div style="text-align: center; max-width: 640px; margin: 0 auto">
-            <h2
-              class="h2-big"
-              style="
-                font-family: &quot;Bricolage Grotesque&quot;, sans-serif;
-                font-weight: 800;
-                font-size: 40px;
-                line-height: 1.08;
-                letter-spacing: -0.02em;
-                margin: 0;
-              "
-            >
-              Onde a clínica perde paciente sem perceber
-            </h2>
-            <p
-              style="
-                font-size: 17px;
-                line-height: 1.6;
-                color: #a9bab3;
-                margin: 18px 0 0;
-              "
-            >
-              A equipe se esforça. O volume de mensagens é que passou do que dá para fazer à mão.
-            </p>
-          </div>
-          <div
-            class="ad-grid"
-            style="
-              display: grid;
-              grid-template-columns: 1fr 1fr;
-              gap: 22px;
-              margin-top: 52px;
-            "
-          >
-            <div
-              style="
-                background: #14261f;
-                border: 1px solid #23372e;
-                border-radius: 20px;
-                padding: 32px;
-              "
-            >
-              <div
-                style="
-                  display: inline-flex;
-                  align-items: center;
-                  gap: 8px;
-                  color: #f3a3a3;
-                  font-weight: 700;
-                  font-size: 13px;
-                  letter-spacing: 0.08em;
-                  text-transform: uppercase;
-                  margin-bottom: 22px;
-                "
-              >
-                Hoje, na mão
-              </div>
-              <div style="display: flex; flex-direction: column; gap: 18px">
-                <div style="display: flex; gap: 13px">
-                  <span
-                    style="
-                      flex: none;
-                      width: 24px;
-                      height: 24px;
-                      border-radius: 50%;
-                      background: rgba(240, 120, 120, 0.15);
-                      color: #f3a3a3;
-                      display: flex;
-                      align-items: center;
-                      justify-content: center;
-                      font-weight: 800;
-                      font-size: 14px;
-                    "
-                    >✕</span
-                  >
-                  <p
-                    style="
-                      margin: 0;
-                      font-size: 15.5px;
-                      line-height: 1.5;
-                      color: var(--text-light-muted);
-                    "
-                  >
-                    O paciente chama, a recepção está no balcão, e ele marca na clínica que respondeu primeiro.
-                  </p>
-                </div>
-                <div style="display: flex; gap: 13px">
-                  <span
-                    style="
-                      flex: none;
-                      width: 24px;
-                      height: 24px;
-                      border-radius: 50%;
-                      background: rgba(240, 120, 120, 0.15);
-                      color: #f3a3a3;
-                      display: flex;
-                      align-items: center;
-                      justify-content: center;
-                      font-weight: 800;
-                      font-size: 14px;
-                    "
-                    >✕</span
-                  >
-                  <p
-                    style="
-                      margin: 0;
-                      font-size: 15.5px;
-                      line-height: 1.5;
-                      color: var(--text-light-muted);
-                    "
-                  >
-                    Falta sem aviso: o horário fica vazio e ninguém teve a chance de encaixar outro paciente.
-                  </p>
-                </div>
-                <div style="display: flex; gap: 13px">
-                  <span
-                    style="
-                      flex: none;
-                      width: 24px;
-                      height: 24px;
-                      border-radius: 50%;
-                      background: rgba(240, 120, 120, 0.15);
-                      color: #f3a3a3;
-                      display: flex;
-                      align-items: center;
-                      justify-content: center;
-                      font-weight: 800;
-                      font-size: 14px;
-                    "
-                    >✕</span
-                  >
-                  <p
-                    style="
-                      margin: 0;
-                      font-size: 15.5px;
-                      line-height: 1.5;
-                      color: var(--text-light-muted);
-                    "
-                  >
-                    A manhã inteira mandando a mesma mensagem de confirmação, uma por uma.
-                  </p>
-                </div>
-              </div>
-            </div>
-            <div
-              style="
-                background: linear-gradient(160deg, var(--emerald-600), var(--emerald-900));
-                border: 1px solid #127c68;
-                border-radius: 20px;
-                padding: 32px;
-                box-shadow: 0 30px 60px -30px rgba(11, 107, 91, 0.9);
-              "
-            >
-              <div
-                style="
-                  display: inline-flex;
-                  align-items: center;
-                  gap: 8px;
-                  color: #b8f5df;
-                  font-weight: 700;
-                  font-size: 13px;
-                  letter-spacing: 0.08em;
-                  text-transform: uppercase;
-                  margin-bottom: 22px;
-                "
-              >
-                Com a recepção organizada
-              </div>
-              <div style="display: flex; flex-direction: column; gap: 18px">
-                <div style="display: flex; gap: 13px">
-                  <span
-                    style="
-                      flex: none;
-                      width: 24px;
-                      height: 24px;
-                      border-radius: 50%;
-                      background: rgba(255, 255, 255, 0.18);
-                      color: #fff;
-                      display: flex;
-                      align-items: center;
-                      justify-content: center;
-                      font-weight: 800;
-                      font-size: 14px;
-                    "
-                    >✓</span
-                  >
-                  <p
-                    style="
-                      margin: 0;
-                      font-size: 15.5px;
-                      line-height: 1.5;
-                      color: #eafaf4;
-                    "
-                  >
-                    Resposta na hora, a qualquer hora, com valores, convênios e horários livres.
-                  </p>
-                </div>
-                <div style="display: flex; gap: 13px">
-                  <span
-                    style="
-                      flex: none;
-                      width: 24px;
-                      height: 24px;
-                      border-radius: 50%;
-                      background: rgba(255, 255, 255, 0.18);
-                      color: #fff;
-                      display: flex;
-                      align-items: center;
-                      justify-content: center;
-                      font-weight: 800;
-                      font-size: 14px;
-                    "
-                    >✓</span
-                  >
-                  <p
-                    style="
-                      margin: 0;
-                      font-size: 15.5px;
-                      line-height: 1.5;
-                      color: #eafaf4;
-                    "
-                  >
-                    Confirmação um dia antes, e o paciente remarca ali mesmo se não puder ir.
-                  </p>
-                </div>
-                <div style="display: flex; gap: 13px">
-                  <span
-                    style="
-                      flex: none;
-                      width: 24px;
-                      height: 24px;
-                      border-radius: 50%;
-                      background: rgba(255, 255, 255, 0.18);
-                      color: #fff;
-                      display: flex;
-                      align-items: center;
-                      justify-content: center;
-                      font-weight: 800;
-                      font-size: 14px;
-                    "
-                    >✓</span
-                  >
-                  <p
-                    style="
-                      margin: 0;
-                      font-size: 15.5px;
-                      line-height: 1.5;
-                      color: #eafaf4;
-                    "
-                  >
-                    A recepção fica com o que precisa de uma pessoa, e o resto sai da mão dela.
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- SERVIÇOS -->
-      <section id="servicos" style="background: var(--bg-subtle)">
-        <div
-          class="sec-pad"
-          style="max-width: 1180px; margin: 0 auto; padding: 88px 28px"
-        >
-          <h2
-            class="h2-big"
-            style="
-              font-family: &quot;Bricolage Grotesque&quot;, sans-serif;
-              font-weight: 800;
-              font-size: 40px;
-              line-height: 1.08;
-              letter-spacing: -0.02em;
-              margin: 0;
-              max-width: 560px;
-              color: var(--surface-dark);
-            "
-          >
-            Como fica para o <span style="color: var(--emerald-600)">paciente</span>
-          </h2>
-          <div
-            class="svc-grid"
-            style="
-              display: grid;
-              grid-template-columns: 1.2fr 1fr 1fr;
-              gap: 22px;
-              margin-top: 48px;
-            "
-          >
-            <div
-              class="hv-card svc-featured"
-              style="
-                background: var(--emerald-600);
-                border: 1px solid transparent;
-                border-radius: 20px;
-                padding: 34px 30px;
-              "
-            >
-              <div
-                style="
-                  display: flex;
-                  align-items: center;
-                  gap: 12px;
-                  margin-bottom: 14px;
-                "
-              >
-                <svg
-                  width="24"
-                  height="24"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="#fff"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
-                  <rect x="3" y="4" width="18" height="14" rx="2" />
-                  <path d="M3 9h18M8 21h8" />
-                </svg>
-                <h3
-                  style="
-                    font-family: &quot;Bricolage Grotesque&quot;, sans-serif;
-                    font-weight: 700;
-                    font-size: 21px;
-                    margin: 0;
-                    color: #fff;
-                  "
-                >
-                  Resposta na hora
-                </h3>
-              </div>
-              <p
-                style="
-                  margin: 0;
-                  font-size: 15.5px;
-                  line-height: 1.6;
-                  color: #d3ebe4;
-                "
-              >
-                Chama no WhatsApp a qualquer hora, tira as dúvidas comuns e escolhe um horário livre na agenda.
-              </p>
-            </div>
-            <div
-              class="hv-card"
-              style="
-                background: #fff;
-                border: 1px solid var(--border-light);
-                border-radius: 20px;
-                padding: 30px;
-              "
-            >
-              <div
-                style="
-                  display: flex;
-                  align-items: center;
-                  gap: 10px;
-                  margin-bottom: 14px;
-                "
-              >
-                <svg
-                  width="22"
-                  height="22"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="var(--emerald-600)"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
-                  <path
-                    d="M21 11.5a8.38 8.38 0 01-9 8.5 8.5 8.5 0 01-3.9-.9L3 21l1.9-4.1A8.38 8.38 0 013.5 11 8.5 8.5 0 0112 3a8.5 8.5 0 019 8.5z"
-                  />
-                </svg>
-                <h3
-                  style="
-                    font-family: &quot;Bricolage Grotesque&quot;, sans-serif;
-                    font-weight: 700;
-                    font-size: 19px;
-                    margin: 0;
-                    color: var(--surface-dark);
-                  "
-                >
-                  Confirmação um dia antes
-                </h3>
-              </div>
-              <p
-                style="
-                  margin: 0;
-                  font-size: 15px;
-                  line-height: 1.6;
-                  color: var(--text-muted);
-                "
-              >
-                Recebe o lembrete na véspera. Se não puder ir, remarca ali mesmo e o horário volta para a agenda.
-              </p>
-            </div>
-            <div
-              class="hv-card"
-              style="
-                background: #fff;
-                border: 1px solid var(--border-light);
-                border-radius: 20px;
-                padding: 30px;
-              "
-            >
-              <div
-                style="
-                  display: flex;
-                  align-items: center;
-                  gap: 10px;
-                  margin-bottom: 14px;
-                "
-              >
-                <svg
-                  width="22"
-                  height="22"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="var(--emerald-600)"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
-                  <rect x="3" y="4" width="18" height="18" rx="2" />
-                  <path d="M16 2v4M8 2v4M3 10h18" />
-                </svg>
-                <h3
-                  style="
-                    font-family: &quot;Bricolage Grotesque&quot;, sans-serif;
-                    font-weight: 700;
-                    font-size: 19px;
-                    margin: 0;
-                    color: var(--surface-dark);
-                  "
-                >
-                  Sua equipe no controle
-                </h3>
-              </div>
-              <p
-                style="
-                  margin: 0;
-                  font-size: 15px;
-                  line-height: 1.6;
-                  color: var(--text-muted);
-                "
-              >
-                O que foge do padrão vai para uma pessoa da equipe, que responde e decide.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- AUTOMAÇÕES -->
-      <section id="automacoes" style="background: var(--bg-subtle)">
-        <div
-          class="sec-pad"
-          style="max-width: 1180px; margin: 0 auto; padding: 88px 28px"
-        >
-          <h2
-            class="h2-big"
-            style="
-              font-family: &quot;Bricolage Grotesque&quot;, sans-serif;
-              font-weight: 800;
-              font-size: 40px;
-              line-height: 1.08;
-              letter-spacing: -0.02em;
-              margin: 0;
-              max-width: 760px;
-              color: var(--surface-dark);
-            "
-          >
-            Comece pelo <span style="color: var(--emerald-600)">Raio-x do atendimento</span>, sem custo
-          </h2>
-          <p
-            style="
-              font-size: 17px;
-              line-height: 1.6;
-              color: var(--text-muted);
-              margin: 18px 0 0;
-              max-width: 640px;
-            "
-          >
-            Olho o atendimento da sua clínica do jeito que um paciente novo olha. Você recebe uma página com os 3 pontos onde a clínica pode estar perdendo paciente e o que dá para fazer em cada um. Sem compromisso e sem reunião longa.
-          </p>
-          <div
-            class="svc-grid"
-            style="
-              display: grid;
-              grid-template-columns: 1fr 1fr 1fr;
-              gap: 22px;
-              margin-top: 48px;
-            "
-          >
-            <div
-              class="hv-card"
-              style="
-                background: #fff;
-                border: 1px solid var(--border-light);
-                border-radius: 20px;
-                padding: 30px;
-              "
-            >
-              <div
-                style="
-                  display: flex;
-                  align-items: center;
-                  gap: 10px;
-                  margin-bottom: 14px;
-                "
-              >
-                <svg
-                  width="22"
-                  height="22"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="var(--emerald-600)"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
-                  <rect x="3" y="3" width="18" height="18" rx="2" />
-                  <path d="M3 9h18M3 15h18M9 3v18" />
-                </svg>
-                <h3
-                  style="
-                    font-family: &quot;Bricolage Grotesque&quot;, sans-serif;
-                    font-weight: 700;
-                    font-size: 19px;
-                    margin: 0;
-                    color: var(--surface-dark);
-                  "
-                >
-                  Mensagem de teste no WhatsApp
-                </h3>
-              </div>
-              <p
-                style="
-                  margin: 0;
-                  font-size: 15px;
-                  line-height: 1.6;
-                  color: var(--text-muted);
-                "
-              >
-                Mando uma pergunta neutra fora do horário e meço quanto tempo leva a primeira resposta.
-              </p>
-            </div>
-            <div
-              class="hv-card"
-              style="
-                background: #fff;
-                border: 1px solid var(--border-light);
-                border-radius: 20px;
-                padding: 30px;
-              "
-            >
-              <div
-                style="
-                  display: flex;
-                  align-items: center;
-                  gap: 10px;
-                  margin-bottom: 14px;
-                "
-              >
-                <svg
-                  width="22"
-                  height="22"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="var(--emerald-600)"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
-                  <path d="M22 3H2l8 9.46V19l4 2v-8.54L22 3z" />
-                </svg>
-                <h3
-                  style="
-                    font-family: &quot;Bricolage Grotesque&quot;, sans-serif;
-                    font-weight: 700;
-                    font-size: 19px;
-                    margin: 0;
-                    color: var(--surface-dark);
-                  "
-                >
-                  O que dizem no Google
-                </h3>
-              </div>
-              <p
-                style="
-                  margin: 0;
-                  font-size: 15px;
-                  line-height: 1.6;
-                  color: var(--text-muted);
-                "
-              >
-                Leio as avaliações recentes e vejo onde os pacientes reclamam de demora ou de agendamento.
-              </p>
-            </div>
-            <div
-              class="hv-card"
-              style="
-                background: #fff;
-                border: 1px solid var(--border-light);
-                border-radius: 20px;
-                padding: 30px;
-              "
-            >
-              <div
-                style="
-                  display: flex;
-                  align-items: center;
-                  gap: 10px;
-                  margin-bottom: 14px;
-                "
-              >
-                <svg
-                  width="22"
-                  height="22"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="var(--emerald-600)"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
-                  <path
-                    d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"
-                  />
-                  <path d="M14 2v6h6M8 13h8M8 17h5" />
-                </svg>
-                <h3
-                  style="
-                    font-family: &quot;Bricolage Grotesque&quot;, sans-serif;
-                    font-weight: 700;
-                    font-size: 19px;
-                    margin: 0;
-                    color: var(--surface-dark);
-                  "
-                >
-                  Quanto isso custa
-                </h3>
-              </div>
-              <p
-                style="
-                  margin: 0;
-                  font-size: 15px;
-                  line-height: 1.6;
-                  color: var(--text-muted);
-                "
-              >
-                Estimo, com números conservadores, quanto a clínica deixa de faturar por mês com isso.
-              </p>
-            </div>
-          </div>
-          <div
-            style="
-              margin-top: 22px;
-              background: var(--surface-dark);
-              border-radius: 20px;
-              padding: 34px 30px;
-              display: flex;
-              flex-wrap: wrap;
-              align-items: center;
-              justify-content: space-between;
-              gap: 24px;
-            "
-          >
-            <div style="max-width: 640px">
-              <h3
-                style="
-                  font-family: &quot;Bricolage Grotesque&quot;, sans-serif;
-                  font-weight: 700;
-                  font-size: 21px;
-                  margin: 0 0 10px;
-                  color: #fff;
-                "
-              >
-                O atendimento automático não fala de saúde
-              </h3>
-              <p
-                style="
-                  margin: 0;
-                  font-size: 15.5px;
-                  line-height: 1.6;
-                  color: #d3ebe4;
-                "
-              >
-                Ele agenda, confirma e tira dúvidas sobre a clínica. Ele não pergunta sobre sintomas, diagnóstico ou tratamento. Se o paciente tocar nesse assunto, a conversa vai direto para a sua equipe. As conversas e a agenda ficam nas contas da própria clínica.
-              </p>
-            </div>
-            <a
-              href="https://wa.me/5551993663009?text=Oi%20Bianca%2C%20quero%20o%20Raio-x%20do%20atendimento%20da%20minha%20cl%C3%ADnica."
-              target="_blank"
-              rel="noopener"
-              class="hv-wa"
-              style="
-                display: inline-flex;
-                align-items: center;
-                gap: 10px;
-                background: var(--emerald-600);
-                color: #fff;
-                font-weight: 700;
-                font-size: 16px;
-                padding: 14px 24px;
-                border-radius: 12px;
-              "
-            >
-              Quero o Raio-x da minha clínica
-            </a>
-          </div>
-        </div>
-      </section>
-
-      <!-- PROJETOS -->
-      <section id="projetos" style="background: #fff">
-        <div
-          class="sec-pad"
-          style="max-width: 1180px; margin: 0 auto; padding: 88px 28px"
-        >
-          <h2
-            class="h2-big"
-            style="
-              font-family: &quot;Bricolage Grotesque&quot;, sans-serif;
-              font-weight: 800;
-              font-size: 40px;
-              line-height: 1.08;
-              letter-spacing: -0.02em;
-              margin: 0;
-              max-width: 560px;
-              color: var(--surface-dark);
-            "
-          >
-            Quem já confiou no <span style="color: var(--emerald-600)">meu trabalho</span>
-          </h2>
-          <p
-            style="
-              font-size: 17px;
-              line-height: 1.6;
-              color: var(--text-muted);
-              margin: 18px 0 0;
-              max-width: 620px;
-            "
-          >
-            Profissionais de saúde de Porto Alegre com projetos no ar, e um exemplo de site para clínica que você pode abrir.
-          </p>
-          <div
-            class="proj-grid"
-            style="
-              display: grid;
-              grid-template-columns: repeat(3, 1fr);
-              gap: 22px;
-              margin-top: 48px;
-            "
-          >
-            <!-- PROJETO 1: BRUNA MONGELÔS (cliente real) -->
-            <article
-              class="hv-card"
-              style="
-                background: #fff;
-                border: 1px solid var(--border-light);
-                border-radius: 20px;
-                overflow: hidden;
-                display: flex;
-                flex-direction: column;
-              "
-            >
-              <a
-                class="proj-thumb-wrap"
-                href="https://brunamongelospsicologa.com.br"
-                target="_blank"
-                rel="noopener"
-                aria-label="Abrir o site da Bruna Mongelôs em nova aba"
-                style="
-                  position: relative;
-                  aspect-ratio: 16/10;
-                  background: linear-gradient(150deg, var(--emerald-600), var(--emerald-900));
-                  overflow: hidden;
-                  display: block;
-                  cursor: pointer;
-                "
-              >
-                <picture style="width: 100%; height: 100%; display: block">
-                  <source
-                    srcset="images/webp/brunaprint.webp"
-                    type="image/webp"
-                  />
-                  <img
-                    src="images/brunaprint.png"
-                    alt="Print do site da psicóloga Bruna Mongelôs"
-                    loading="lazy"
-                    decoding="async"
-                    width="1200"
-                    height="750"
-                    style="
-                      width: 100%;
-                      height: 100%;
-                      object-fit: cover;
-                      display: block;
-                    "
-                  />
-                </picture>
-                <div
-                  class="proj-thumb-overlay"
-                style="
-                    position: absolute;
-                    inset: 0;
-                    background: rgba(11, 107, 91, 0.15);
-                  "
-                ></div>
-                <div
-                  style="
-                    position: absolute;
-                    left: 14px;
-                    bottom: 14px;
-                    background: rgba(13, 27, 22, 0.85);
-                    backdrop-filter: blur(4px);
-                    color: #fff;
-                    font-size: 12px;
-                    font-weight: 600;
-                    padding: 4px 10px;
-                    border-radius: 6px;
-                  "
-                >
-                  Psicologia
-                </div>
-              </a>
-              <div
-                style="
-                  padding: 22px;
-                  display: flex;
-                  flex-direction: column;
-                  flex: 1;
-                  justify-content: space-between;
-                "
-              >
-                <div>
-                  <span
-                    style="
-                      display: inline-block;
-                      font-size: 11.5px;
-                      font-weight: 700;
-                      letter-spacing: 0.06em;
-                      text-transform: uppercase;
-                      color: var(--emerald-600);
-                      background: #e4f1ec;
-                      padding: 4px 10px;
-                      border-radius: 999px;
-                    "
-                    >Cliente real</span
-                  >
-                  <h3
-                    style="
-                      font-family: &quot;Bricolage Grotesque&quot;, sans-serif;
-                      font-weight: 700;
-                      font-size: 20px;
-                      margin: 12px 0 8px;
-                      color: var(--surface-dark);
-                    "
-                  >
-                    Bruna Mongelôs, psicóloga
-                  </h3>
-                  <p
-                    style="
-                      margin: 0;
-                      font-size: 15px;
-                      line-height: 1.55;
-                      color: var(--text-muted);
-                    "
-                  >
-                    Site para psicóloga em Porto Alegre e online, com SEO local e
-                    agendamento de consulta pelo WhatsApp.
-                  </p>
-                </div>
-                <div style="display: flex; gap: 10px; margin-top: 20px">
-                  <a
-                    href="https://brunamongelospsicologa.com.br"
-                    target="_blank"
-                    rel="noopener"
-                    class="hv-primary"
-                    style="
-                      flex: 1;
-                      background: var(--emerald-600);
-                      color: #fff;
-                      font-weight: 700;
-                      font-size: 14px;
-                      padding: 11px 14px;
-                      border-radius: 10px;
-                      display: inline-flex;
-                      align-items: center;
-                      justify-content: center;
-                      gap: 6px;
-                      text-decoration: none;
-                    "
-                  >
-                    <span>Ver o site no ar ↗</span>
-                  </a>
-                </div>
-              </div>
-            </article>
-
-
-            <!-- PROJETO 2: JULIANA SOEIRO (cliente real) -->
-            <article
-              class="hv-card"
-              style="
-                background: #fff;
-                border: 1px solid var(--border-light);
-                border-radius: 20px;
-                overflow: hidden;
-                display: flex;
-                flex-direction: column;
-              "
-            >
-              <a
-                class="proj-thumb-wrap"
-                href="https://juliana-soeiro.netlify.app"
-                target="_blank"
-                rel="noopener"
-                aria-label="Abrir o site da Juliana Soeiro em nova aba"
-                style="
-                  position: relative;
-                  aspect-ratio: 16/10;
-                  background: linear-gradient(150deg, var(--emerald-600), var(--emerald-900));
-                  overflow: hidden;
-                  display: block;
-                  cursor: pointer;
-                "
-              >
-                <picture style="width: 100%; height: 100%; display: block">
-                  <source
-                    srcset="images/webp/julianaprint.webp"
-                    type="image/webp"
-                  />
-                  <img
-                    src="images/julianaprint.png"
-                    alt="Print do site da psicóloga Juliana Soeiro"
-                    loading="lazy"
-                    decoding="async"
-                    width="1200"
-                    height="750"
-                    style="
-                      width: 100%;
-                      height: 100%;
-                      object-fit: cover;
-                      display: block;
-                    "
-                  />
-                </picture>
-                <div
-                  class="proj-thumb-overlay"
-                style="
-                    position: absolute;
-                    inset: 0;
-                    background: rgba(11, 107, 91, 0.15);
-                  "
-                ></div>
-                <div
-                  style="
-                    position: absolute;
-                    left: 14px;
-                    bottom: 14px;
-                    background: rgba(13, 27, 22, 0.85);
-                    backdrop-filter: blur(4px);
-                    color: #fff;
-                    font-size: 12px;
-                    font-weight: 600;
-                    padding: 4px 10px;
-                    border-radius: 6px;
-                  "
-                >
-                  Psicologia
-                </div>
-              </a>
-              <div
-                style="
-                  padding: 22px;
-                  display: flex;
-                  flex-direction: column;
-                  flex: 1;
-                  justify-content: space-between;
-                "
-              >
-                <div>
-                  <span
-                    style="
-                      display: inline-block;
-                      font-size: 11.5px;
-                      font-weight: 700;
-                      letter-spacing: 0.06em;
-                      text-transform: uppercase;
-                      color: var(--emerald-600);
-                      background: #e4f1ec;
-                      padding: 4px 10px;
-                      border-radius: 999px;
-                    "
-                    >Cliente real</span
-                  >
-                  <h3
-                    style="
-                      font-family: &quot;Bricolage Grotesque&quot;, sans-serif;
-                      font-weight: 700;
-                      font-size: 20px;
-                      margin: 12px 0 8px;
-                      color: var(--surface-dark);
-                    "
-                  >
-                    Juliana Soeiro, psicóloga e autora
-                  </h3>
-                  <p
-                    style="
-                      margin: 0;
-                      font-size: 15px;
-                      line-height: 1.55;
-                      color: var(--text-muted);
-                    "
-                  >
-                    Página que reúne agendamento de terapia, newsletter e os textos
-                    da autora num só lugar.
-                  </p>
-                </div>
-                <div style="display: flex; gap: 10px; margin-top: 20px">
-                  <a
-                    href="https://juliana-soeiro.netlify.app"
-                    target="_blank"
-                    rel="noopener"
-                    class="hv-primary"
-                    style="
-                      flex: 1;
-                      background: var(--emerald-600);
-                      color: #fff;
-                      font-weight: 700;
-                      font-size: 14px;
-                      padding: 11px 14px;
-                      border-radius: 10px;
-                      display: inline-flex;
-                      align-items: center;
-                      justify-content: center;
-                      gap: 6px;
-                      text-decoration: none;
-                    "
-                  >
-                    <span>Ver o site no ar ↗</span>
-                  </a>
-                </div>
-              </div>
-            </article>
-
-
-            <!-- PROJETO 3: CLÍNICA MÉDICA (demonstração) -->
-            <article
-              class="hv-card"
-              style="
-                background: #fff;
-                border: 1px solid var(--border-light);
-                border-radius: 20px;
-                overflow: hidden;
-                display: flex;
-                flex-direction: column;
-              "
-            >
-              <div
-                class="proj-thumb-wrap"
-                tabindex="0"
-                style="
-                  position: relative;
-                  aspect-ratio: 16/10;
-                  background: linear-gradient(150deg, #0e7c69, #0b5647);
-                  overflow: hidden;
-                  cursor: pointer;
-                "
-                onclick="
-                  openDemoModal(
-                    'demonstracoes/clinica-medica/index.html',
-                    'Clínica Vita - Saúde Integrada',
-                  )
-                "
-                onkeydown="
-                  if (event.key === 'Enter' || event.key === ' ') {
-                    event.preventDefault();
-                    this.click();
-                  }
-                "
-              >
-                <picture style="width: 100%; height: 100%; display: block">
-                  <source
-                    srcset="images/webp/clinicamedicaprint.webp"
-                    type="image/webp"
-                  />
-                  <img
-                    src="images/clinicamedicaprint.png"
-                    alt="Print do site Clínica Vitalis"
-                    loading="lazy"
-                    decoding="async"
-                    width="1200"
-                    height="750"
-                    style="
-                      width: 100%;
-                      height: 100%;
-                      object-fit: cover;
-                      display: block;
-                    "
-                  />
-                </picture>
-                <div
-                  class="proj-thumb-overlay"
-                  style="
-                    position: absolute;
-                    inset: 0;
-                    background: rgba(14, 124, 105, 0.15);
-                  "
-                ></div>
-                <div
-                  style="
-                    position: absolute;
-                    left: 14px;
-                    bottom: 14px;
-                    background: rgba(13, 27, 22, 0.85);
-                    backdrop-filter: blur(4px);
-                    color: #fff;
-                    font-size: 12px;
-                    font-weight: 600;
-                    padding: 4px 10px;
-                    border-radius: 6px;
-                  "
-                >
-                  Clínica Médica
-                </div>
-              </div>
-              <div
-                style="
-                  padding: 22px;
-                  display: flex;
-                  flex-direction: column;
-                  flex: 1;
-                  justify-content: space-between;
-                "
-              >
-                <div>
-                  <span
-                    style="
-                      display: inline-block;
-                      font-size: 11.5px;
-                      font-weight: 700;
-                      letter-spacing: 0.06em;
-                      text-transform: uppercase;
-                      color: var(--emerald-600);
-                      background: #e4f1ec;
-                      padding: 4px 10px;
-                      border-radius: 999px;
-                    "
-                    >Exemplo para clínicas</span
-                  >
-                  <h3
-                    style="
-                      font-family: &quot;Bricolage Grotesque&quot;, sans-serif;
-                      font-weight: 700;
-                      font-size: 20px;
-                      margin: 12px 0 8px;
-                      color: var(--surface-dark);
-                    "
-                  >
-                    Clínica Médica & Saúde
-                  </h3>
-                  <p
-                    style="
-                      margin: 0;
-                      font-size: 15px;
-                      line-height: 1.55;
-                      color: var(--text-muted);
-                    "
-                  >
-                    Institucional para clínicas com especialidades médicas,
-                    corpo clínico e captação de pacientes por WhatsApp.
-                  </p>
-                </div>
-                <div style="display: flex; gap: 10px; margin-top: 20px">
-                  <button
-                    type="button"
-                    onclick="
-                      openDemoModal(
-                        'demonstracoes/clinica-medica/index.html',
-                        'Clínica Vitalis - Saúde & Consultas',
-                      )
-                    "
-                    class="hv-primary"
-                    style="
-                      flex: 1;
-                      border: none;
-                      cursor: pointer;
-                      background: var(--emerald-600);
-                      color: #fff;
-                      font-weight: 700;
-                      font-size: 14px;
-                      padding: 11px 14px;
-                      border-radius: 10px;
-                      display: inline-flex;
-                      align-items: center;
-                      justify-content: center;
-                      gap: 6px;
-                    "
-                  >
-                    <span>Ver ao vivo 🔍</span>
-                  </button>
-                  <a
-                    href="demonstracoes/clinica-medica/index.html"
-                    target="_blank"
-                    rel="noopener"
-                    aria-label="Abrir demonstração em nova aba"
-                    class="hv-ghost"
-                    style="
-                      border: 1px solid #d5ddd9;
-                      color: var(--surface-dark);
-                      font-weight: 700;
-                      font-size: 14px;
-                      padding: 11px 14px;
-                      border-radius: 10px;
-                      display: inline-flex;
-                      align-items: center;
-                      justify-content: center;
-                      text-decoration: none;
-                    "
-                  >
-                    ↗
-                  </a>
-                </div>
-              </div>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <!-- COMO FUNCIONA -->
-      <section style="background: var(--bg-subtle)">
-        <div
-          class="sec-pad"
-          style="max-width: 1180px; margin: 0 auto; padding: 88px 28px"
-        >
-          <h2
-            class="h2-big"
-            style="
-              font-family: &quot;Bricolage Grotesque&quot;, sans-serif;
-              font-weight: 800;
-              font-size: 40px;
-              line-height: 1.08;
-              letter-spacing: -0.02em;
-              margin: 0;
-              max-width: 560px;
-              color: var(--surface-dark);
-            "
-          >
-            Do Raio-x ao <span style="color: var(--emerald-600)">paciente atendido</span>
-          </h2>
-          <div
-            class="steps-grid"
-            style="
-              display: grid;
-              grid-template-columns: repeat(3, 1fr);
-              gap: 24px;
-              margin-top: 48px;
-              position: relative;
-            "
-          >
-            <div>
-              <div
-                class="step-badge"
-                style="
-                  width: 46px;
-                  height: 46px;
-                  border-radius: 12px;
-                  background: var(--emerald-600);
-                  color: #fff;
-                  display: flex;
-                  align-items: center;
-                  justify-content: center;
-                  font-family: &quot;Bricolage Grotesque&quot;, sans-serif;
-                  font-weight: 800;
-                  font-size: 20px;
-                  margin-bottom: 20px;
-                "
-              >
-                1
-              </div>
-              <h3
-                style="
-                  font-family: &quot;Bricolage Grotesque&quot;, sans-serif;
-                  font-weight: 700;
-                  font-size: 20px;
-                  margin: 0 0 9px;
-                  color: var(--surface-dark);
-                "
-              >
-                Raio-x grátis
-              </h3>
-              <p
-                style="
-                  margin: 0;
-                  font-size: 15.5px;
-                  line-height: 1.6;
-                  color: var(--text-muted);
-                "
-              >
-                Você vê onde está perdendo paciente antes de decidir qualquer coisa.
-              </p>
-            </div>
-            <div>
-              <div
-                class="step-badge"
-                style="
-                  width: 46px;
-                  height: 46px;
-                  border-radius: 12px;
-                  background: var(--emerald-600);
-                  color: #fff;
-                  display: flex;
-                  align-items: center;
-                  justify-content: center;
-                  font-family: &quot;Bricolage Grotesque&quot;, sans-serif;
-                  font-weight: 800;
-                  font-size: 20px;
-                  margin-bottom: 20px;
-                "
-              >
-                2
-              </div>
-              <h3
-                style="
-                  font-family: &quot;Bricolage Grotesque&quot;, sans-serif;
-                  font-weight: 700;
-                  font-size: 20px;
-                  margin: 0 0 9px;
-                  color: var(--surface-dark);
-                "
-              >
-                Conversa de 15 minutos
-              </h3>
-              <p
-                style="
-                  margin: 0;
-                  font-size: 15.5px;
-                  line-height: 1.6;
-                  color: var(--text-muted);
-                "
-              >
-                Mostro como ficaria na sua clínica e você testa no seu próprio celular.
-              </p>
-            </div>
-            <div>
-              <div
-                class="step-badge"
-                style="
-                  width: 46px;
-                  height: 46px;
-                  border-radius: 12px;
-                  background: var(--emerald-600);
-                  color: #fff;
-                  display: flex;
-                  align-items: center;
-                  justify-content: center;
-                  font-family: &quot;Bricolage Grotesque&quot;, sans-serif;
-                  font-weight: 800;
-                  font-size: 20px;
-                  margin-bottom: 20px;
-                "
-              >
-                3
-              </div>
-              <h3
-                style="
-                  font-family: &quot;Bricolage Grotesque&quot;, sans-serif;
-                  font-weight: 700;
-                  font-size: 20px;
-                  margin: 0 0 9px;
-                  color: var(--surface-dark);
-                "
-              >
-                Implantação e acompanhamento
-              </h3>
-              <p
-                style="
-                  margin: 0;
-                  font-size: 15.5px;
-                  line-height: 1.6;
-                  color: var(--text-muted);
-                "
-              >
-                Pronto em até 10 dias úteis. Depois, ajustes todo mês e um relatório com atendimentos, agendamentos e faltas.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- QUEM SOU -->
-      <section style="background: #fff">
-        <div
-          class="about-grid sec-pad"
-          style="
-            max-width: 1180px;
-            margin: 0 auto;
-            padding: 88px 28px;
-            display: grid;
-            grid-template-columns: 0.8fr 1.2fr;
-            gap: 56px;
-            align-items: start;
-          "
-        >
-          <div>
-            <div
-              class="about-photo"
-              style="
-                width: 100%;
-                aspect-ratio: 1/1;
-                border-radius: 20px;
-                overflow: hidden;
-                background: linear-gradient(150deg, var(--emerald-600), var(--emerald-900));
-                box-shadow: 0 20px 40px -20px rgba(11, 107, 91, 0.4);
-              "
-            >
-              <picture style="width: 100%; height: 100%; display: block">
-                <source
-                  srcset="images/webp/foto-bianca.webp"
-                  type="image/webp"
-                />
-                <img
-                  src="images/foto-bianca.jpg"
-                  alt="Foto de Bianca Atti"
-                  fetchpriority="high"
-                  decoding="async"
-                  width="800"
-                  height="800"
-                  style="
-                    width: 100%;
-                    height: 100%;
-                    object-fit: cover;
-                    display: block;
-                  "
-                />
-              </picture>
-            </div>
-          </div>
-          <div>
-            <h2
-              class="h2-big"
-              style="
-                font-family: &quot;Bricolage Grotesque&quot;, sans-serif;
-                font-weight: 800;
-                font-size: 34px;
-                line-height: 1.12;
-                letter-spacing: -0.02em;
-                margin: 0;
-                color: var(--surface-dark);
-              "
-            >
-              Sou a Bianca Atti.
-            </h2>
-            <p
-              style="
-                font-size: 17.5px;
-                line-height: 1.65;
-                color: #45554f;
-                margin: 22px 0 0;
-              "
-            >
-              Sou desenvolvedora em Porto Alegre e trabalho com clínicas e profissionais de saúde. Eu automatizo a parte repetitiva do atendimento para a equipe ter mais tempo com o paciente.
-            </p>
-            <p
-              style="
-                font-size: 17.5px;
-                line-height: 1.65;
-                color: #45554f;
-                margin: 18px 0 0;
-              "
-            >
-              Você fala direto comigo, do Raio-x ao acompanhamento.
-            </p>
-            <a
-              href="https://wa.me/5551993663009?text=Oi!%20Vi%20o%20seu%20portf%C3%B3lio%20e%20queria%20saber%20mais."
-              target="_blank"
-              rel="noopener"
-              class="hv-wa"
-              style="
-                display: inline-flex;
-                align-items: center;
-                gap: 10px;
-                margin-top: 28px;
-                background: var(--emerald-600);
-                color: #fff;
-                font-weight: 700;
-                font-size: 16px;
-                padding: 14px 24px;
-                border-radius: 12px;
-              "
-            >
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="#fff">
-                <path
-                  d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.82 11.82 0 018.413 3.488 11.82 11.82 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.85 9.85 0 001.599 5.283l-1 3.652 3.891-1.634zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.372-.025-.521-.074-.149-.669-1.611-.916-2.206-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.71.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.29.173-1.414z"
-                />
-              </svg>
-              Conversa comigo
-            </a>
-          </div>
-        </div>
-      </section>
-
-      <!-- CTA FINAL -->
-      <section
-        style="
-          background: linear-gradient(160deg, var(--emerald-600), var(--emerald-900));
-          color: #fff;
-        "
-      >
-        <div
-          style="
-            max-width: 760px;
-            margin: 0 auto;
-            padding: 92px 28px;
-            text-align: center;
-          "
-        >
-          <h2
-            class="cta-big"
-            style="
-              font-family: &quot;Bricolage Grotesque&quot;, sans-serif;
-              font-weight: 800;
-              font-size: 42px;
-              line-height: 1.08;
-              letter-spacing: -0.02em;
-              margin: 0;
-            "
-          >
-            Descubra onde sua clínica está perdendo paciente
-          </h2>
-          <p
-            style="
-              font-size: 18px;
-              line-height: 1.6;
-              color: #c8e8de;
-              margin: 20px 0 0;
-            "
-          >
-            O Raio-x é grátis e fica pronto em poucos dias. Você recebe os 3 pontos que mais custam paciente e o que fazer em cada um.
-          </p>
-          <a
+            class="btn btn-primary btn-sm"
             href="https://wa.me/5551993663009?text=Oi%20Bianca%2C%20quero%20o%20Raio-x%20do%20atendimento%20da%20minha%20cl%C3%ADnica."
             target="_blank"
             rel="noopener"
-            class="hv-lift"
-            style="
-              display: inline-flex;
-              align-items: center;
-              gap: 10px;
-              margin-top: 32px;
-              background: #fff;
-              color: var(--emerald-900);
-              font-weight: 700;
-              font-size: 17px;
-              padding: 17px 30px;
-              border-radius: 12px;
-              box-shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.5);
-              transition: transform 0.2s;
-            "
+            >Pedir Raio-x grátis</a
           >
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="var(--emerald-900)">
-              <path
-                d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.82 11.82 0 018.413 3.488 11.82 11.82 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.85 9.85 0 001.599 5.283l-1 3.652 3.891-1.634zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.372-.025-.521-.074-.149-.669-1.611-.916-2.206-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.71.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.29.173-1.414z"
-              />
-            </svg>
-            Pedir meu Raio-x grátis
-          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="conteudo">
+      <section class="hero">
+        <div class="wrap hero-grid">
+          <div>
+            <span class="eyebrow">Para clínicas e consultórios</span>
+            <h1>Sua clínica respondendo paciente na hora. <span>E com menos faltas.</span></h1>
+            <p class="lead">
+              Organizo o WhatsApp, a agenda e as confirmações da sua clínica para nenhum paciente desistir esperando resposta.
+            </p>
+            <div class="hero-ctas">
+              <a
+                class="btn btn-primary"
+                href="https://wa.me/5551993663009?text=Oi%20Bianca%2C%20quero%20o%20Raio-x%20do%20atendimento%20da%20minha%20cl%C3%ADnica."
+                target="_blank"
+                rel="noopener"
+                ><i class="ph ph-whatsapp-logo" aria-hidden="true"></i>Pedir Raio-x grátis</a
+              >
+              <a class="btn btn-ghost" href="#servicos">Ver como funciona</a>
+            </div>
+          </div>
+
+          <div class="phone" role="img" aria-label="Exemplo de conversa: o paciente pergunta às 22h de um sábado e recebe resposta e agendamento na hora.">
+            <div class="phone-screen">
+              <div class="chat-top">
+                <span class="chat-avatar" aria-hidden="true">C</span>
+                <div>
+                  <div class="chat-name">Sua clínica</div>
+                  <div class="chat-status">online agora</div>
+                </div>
+              </div>
+              <div class="chat-body" aria-hidden="true">
+                <span class="chat-day">Sábado</span>
+                <div class="bubble in">Oi! Vocês ainda estão atendendo hoje?<small>22:04</small></div>
+                <div class="bubble out">Oi! Estamos sim. Quer que eu já reserve um horário pra você?<small>22:04</small></div>
+                <div class="bubble in">Pode ser segunda às 15h?<small>22:05</small></div>
+                <div class="bubble out">Fechado! Agendei segunda às 15h e te mando um lembrete no domingo.<small>22:05</small></div>
+                <span class="chat-note">Paciente respondido em 4 segundos, às 22h de um sábado</span>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
-      </main>
+      <section class="assurance" aria-label="Garantias">
+        <ul class="wrap">
+          <li class="reveal"><i class="ph ph-clock" aria-hidden="true"></i>Responde a qualquer hora, até no fim de semana</li>
+          <li class="reveal" style="--i: 1"><i class="ph ph-user-switch" aria-hidden="true"></i>Sua equipe aprova o que foge do padrão</li>
+          <li class="reveal" style="--i: 2"><i class="ph ph-calendar-check" aria-hidden="true"></i>Pronto em até 10 dias úteis</li>
+        </ul>
+      </section>
 
-      <!-- FOOTER -->
-      <footer style="background: var(--bg-footer); color: var(--text-light-muted)">
-        <div
-          style="
-            max-width: 1180px;
-            margin: 0 auto;
-            padding: 52px 28px;
-            display: flex;
-            flex-wrap: wrap;
-            gap: 28px;
-            justify-content: space-between;
-            align-items: flex-start;
-          "
-        >
-          <div style="max-width: 340px">
-            <div
-              style="
-                font-family: &quot;Bricolage Grotesque&quot;, sans-serif;
-                font-weight: 800;
-                font-size: 20px;
-                color: #fff;
-              "
-            >
-              Bianca Atti
-            </div>
-            <p
-              style="
-                margin: 12px 0 0;
-                font-size: 14.5px;
-                line-height: 1.6;
-                color: #8fa39b;
-              "
-            >
-              Atendimento, agendamento e confirmações para clínicas. Também faço sites e sistemas para profissionais de saúde.
-            </p>
+      <section class="section problem">
+        <div class="wrap">
+          <div class="problem-head reveal">
+            <h2>Onde a clínica perde paciente sem perceber</h2>
+            <p class="lead">A equipe se esforça. O volume de mensagens é que passou do que dá para fazer à mão.</p>
           </div>
-          <div style="display: flex; gap: 40px">
-            <div style="display: flex; flex-direction: column; gap: 10px">
-              <span
-                style="
-                  font-size: 12px;
-                  font-weight: 700;
-                  letter-spacing: 0.1em;
-                  text-transform: uppercase;
-                  color: #8fa39b;
-                "
-                >Contato</span
-              >
+          <div class="pairs">
+            <div class="pairs-labels" aria-hidden="true"><span>Hoje, na mão</span><span></span><span>Com a recepção organizada</span></div>
+            <div class="pair reveal">
+              <p class="before">O paciente chama, a recepção está no balcão, e ele marca na clínica que respondeu primeiro.</p>
+              <span class="arrow" aria-hidden="true"><i class="ph ph-arrow-right"></i></span>
+              <p>Resposta na hora, a qualquer hora, com valores, convênios e horários livres.</p>
+            </div>
+            <div class="pair reveal" style="--i: 1">
+              <p class="before">Falta sem aviso: o horário fica vazio e ninguém teve a chance de encaixar outro paciente.</p>
+              <span class="arrow" aria-hidden="true"><i class="ph ph-arrow-right"></i></span>
+              <p>Confirmação um dia antes, e o paciente remarca ali mesmo se não puder ir.</p>
+            </div>
+            <div class="pair reveal" style="--i: 2">
+              <p class="before">A manhã inteira mandando a mesma mensagem de confirmação, uma por uma.</p>
+              <span class="arrow" aria-hidden="true"><i class="ph ph-arrow-right"></i></span>
+              <p>A recepção fica com o que precisa de uma pessoa, e o resto sai da mão dela.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="servicos">
+        <div class="wrap how-grid">
+          <div class="how-head">
+            <h2>Como fica para o paciente</h2>
+            <p class="lead">Do primeiro oi até o lembrete da véspera, sem ninguém da recepção parar o que está fazendo.</p>
+          </div>
+          <div class="moments">
+            <article class="moment reveal">
+              <div>
+                <span class="moment-icon"><i class="ph ph-chat-circle-dots" aria-hidden="true"></i></span>
+                <h3>Resposta na hora</h3>
+                <p>Chama no WhatsApp a qualquer hora, tira as dúvidas comuns e escolhe um horário livre na agenda.</p>
+              </div>
+              <div class="mini-chat" aria-hidden="true">
+                <div class="bubble in">Vocês atendem por convênio?</div>
+                <div class="bubble out">Atendemos sim. Tenho quinta às 10h ou sexta às 14h. Qual fica melhor?</div>
+              </div>
+            </article>
+            <article class="moment reveal">
+              <div>
+                <span class="moment-icon"><i class="ph ph-clock-countdown" aria-hidden="true"></i></span>
+                <h3>Confirmação um dia antes</h3>
+                <p>Recebe o lembrete na véspera. Se não puder ir, remarca ali mesmo e o horário volta para a agenda.</p>
+              </div>
+              <div class="mini-chat" aria-hidden="true">
+                <div class="bubble out">Lembrete: sua consulta é amanhã às 15h. Responda 1 para confirmar ou 2 para remarcar.</div>
+                <div class="bubble in">2</div>
+              </div>
+            </article>
+            <article class="moment reveal">
+              <div>
+                <span class="moment-icon"><i class="ph ph-users-three" aria-hidden="true"></i></span>
+                <h3>Sua equipe no controle</h3>
+                <p>O que foge do padrão vai para uma pessoa da equipe, que responde e decide.</p>
+              </div>
+              <div class="mini-chat" aria-hidden="true">
+                <div class="bubble in">Estou com muita dor desde ontem, é normal?</div>
+                <span class="pill"><i class="ph ph-handshake"></i>Conversa passada para a recepção</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="automacoes" style="padding-top: 0">
+        <div class="wrap bento">
+          <div class="cell cell-main reveal">
+            <div>
+              <span class="tag">Grátis</span>
+              <h2>Comece pelo <span class="nw">Raio-x</span> do atendimento</h2>
+              <p>
+                Olho o atendimento da sua clínica do jeito que um paciente novo olha. Você recebe uma página com os 3 pontos onde a clínica pode estar perdendo paciente e o que dá para fazer em cada um. Sem compromisso e sem reunião longa.
+              </p>
+            </div>
+            <div>
               <a
-                href="https://wa.me/5551993663009?text=Oi!%20Vi%20o%20seu%20portf%C3%B3lio%20e%20queria%20saber%20mais."
+                class="btn btn-inverse"
+                href="https://wa.me/5551993663009?text=Oi%20Bianca%2C%20quero%20o%20Raio-x%20do%20atendimento%20da%20minha%20cl%C3%ADnica."
                 target="_blank"
                 rel="noopener"
-                class="hv-white"
-                style="
-                  color: var(--text-light-muted);
-                  font-size: 14.5px;
-                  transition: color 0.2s;
-                "
-                >WhatsApp</a
-              >
-              <a
-                href="mailto:bianca.atti@gmail.com"
-                class="hv-white"
-                style="
-                  color: var(--text-light-muted);
-                  font-size: 14.5px;
-                  transition: color 0.2s;
-                "
-                >E-mail</a
-              >
-            </div>
-            <div style="display: flex; flex-direction: column; gap: 10px">
-              <span
-                style="
-                  font-size: 12px;
-                  font-weight: 700;
-                  letter-spacing: 0.1em;
-                  text-transform: uppercase;
-                  color: #8fa39b;
-                "
-                >Atendimento</span
-              >
-              <span style="color: var(--text-light-muted); font-size: 14.5px"
-                >100% Remoto / Brasil</span
+                ><i class="ph ph-whatsapp-logo" aria-hidden="true"></i>Pedir Raio-x grátis</a
               >
             </div>
           </div>
-        </div>
-        <div style="border-top: 1px solid #1c2a24">
-          <div
-            style="
-              max-width: 1180px;
-              margin: 0 auto;
-              padding: 18px 28px;
-              font-size: 13px;
-              color: #8fa39b;
-            "
-          >
-            © Bianca Atti.
+          <div class="cell cell-side reveal" style="--i: 1">
+            <i class="ph ph-chats-circle cell-icon" aria-hidden="true"></i>
+            <h3>Mensagem de teste no WhatsApp</h3>
+            <p>Mando uma pergunta neutra fora do horário e meço quanto tempo leva a primeira resposta.</p>
+          </div>
+          <div class="cell cell-side reveal" style="--i: 2">
+            <i class="ph ph-google-logo cell-icon" aria-hidden="true"></i>
+            <h3>O que dizem no Google</h3>
+            <p>Leio as avaliações recentes e vejo onde os pacientes reclamam de demora ou de agendamento.</p>
+          </div>
+          <div class="cell cell-wide cell-tinted reveal">
+            <i class="ph ph-chart-line-down cell-icon" aria-hidden="true"></i>
+            <h3>Quanto isso custa</h3>
+            <p>Estimo, com números conservadores, quanto a clínica deixa de faturar por mês com isso.</p>
+          </div>
+          <div class="cell cell-wide cell-health reveal" style="--i: 1">
+            <i class="ph ph-shield-check" aria-hidden="true"></i>
+            <div>
+              <h3>O atendimento automático não fala de saúde</h3>
+              <p>
+                Ele agenda, confirma e tira dúvidas sobre a clínica. Ele não pergunta sobre sintomas, diagnóstico ou tratamento. Se o paciente tocar nesse assunto, a conversa vai direto para a sua equipe. As conversas e a agenda ficam nas contas da própria clínica.
+              </p>
+            </div>
           </div>
         </div>
-      </footer>
+      </section>
 
-      <!-- FLOAT WHATSAPP -->
-      <a
-        href="https://wa.me/5551993663009?text=Oi!%20Vi%20o%20seu%20portf%C3%B3lio%20e%20queria%20saber%20mais."
-        target="_blank"
-        rel="noopener"
-        class="hv-lift"
-        aria-label="Falar no WhatsApp"
-        style="
-          position: fixed;
-          right: 22px;
-          bottom: 22px;
-          z-index: 60;
-          display: inline-flex;
-          align-items: center;
-          gap: 10px;
-          background: #25d366;
-          color: var(--emerald-900);
-          font-weight: 700;
-          font-size: 15px;
-          padding: 13px 20px;
-          border-radius: 999px;
-          box-shadow: 0 14px 30px -8px rgba(37, 211, 102, 0.7);
-          transition: transform 0.2s;
-        "
-      >
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="var(--emerald-900)">
-          <path
-            d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.82 11.82 0 018.413 3.488 11.82 11.82 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.85 9.85 0 001.599 5.283l-1 3.652 3.891-1.634zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.372-.025-.521-.074-.149-.669-1.611-.916-2.206-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.71.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.29.173-1.414z"
-          />
-        </svg>
-      </a>
-    </div>
-
-    <!-- MODAL DE VISUALIZAÇÃO DE TEMPLATE COMPLETO -->
-    <div
-      id="demoModal"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="demoModalTitle"
-      onclick="if (event.target === this) closeDemoModal();"
-      style="
-        display: none;
-        position: fixed;
-        inset: 0;
-        z-index: 9999;
-        background: rgba(10, 20, 16, 0.85);
-        backdrop-filter: blur(8px);
-        align-items: center;
-        justify-content: center;
-        padding: 20px;
-      "
-    >
-      <div
-        style="
-          width: 100%;
-          max-width: 1320px;
-          height: 92vh;
-          background: #fff;
-          border-radius: 18px;
-          display: flex;
-          flex-direction: column;
-          overflow: hidden;
-          box-shadow:
-            0 35px 70px rgba(0, 0, 0, 0.6),
-            0 0 0 1px rgba(255, 255, 255, 0.1);
-        "
-      >
-        <!-- Bar Header -->
-        <div
-          style="
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 14px 22px;
-            background: var(--surface-dark);
-            color: #fff;
-            border-bottom: 1px solid #1c2a24;
-          "
-        >
-          <div style="display: flex; align-items: center; gap: 12px">
-            <span
-              id="demoModalTitle"
-              style="
-                font-family: &quot;Bricolage Grotesque&quot;, sans-serif;
-                font-weight: 800;
-                font-size: 16.5px;
-                color: #fff;
-              "
-              >Visualização de Template</span
-            >
-            <span
-              style="
-                font-size: 11px;
-                font-weight: 700;
-                letter-spacing: 0.05em;
-                background: var(--emerald-600);
-                color: #fff;
-                padding: 4px 10px;
-                border-radius: 999px;
-                text-transform: uppercase;
-              "
-              >Ao Vivo Interativo</span
-            >
+      <section class="section" id="projetos" style="padding-top: 24px">
+        <div class="wrap">
+          <div class="cases-head reveal">
+            <h2>Quem já confiou no meu trabalho</h2>
+            <p class="lead">Profissionais de saúde de Porto Alegre com projetos no ar, e um exemplo de site para clínica que você pode abrir.</p>
           </div>
-          <div style="display: flex; align-items: center; gap: 16px">
-            <a
-              id="demoModalNewTab"
-              href="#"
-              target="_blank"
-              style="
-                color: #5fd0b4;
-                font-size: 13.5px;
-                font-weight: 700;
-                text-decoration: none;
-                display: inline-flex;
-                align-items: center;
-                gap: 5px;
-              "
-            >
-              <span>Abrir em aba cheia</span> ↗
+          <div class="cases">
+            <a class="case reveal" href="https://brunamongelospsicologa.com.br" target="_blank" rel="noopener">
+              <div class="case-media">
+                <picture>
+                  <source srcset="images/webp/brunaprint.webp" type="image/webp" />
+                  <img src="images/brunaprint.png" alt="Página inicial do site da psicóloga Bruna Mongelôs" loading="lazy" width="1200" height="750" />
+                </picture>
+              </div>
+              <div class="case-body">
+                <span class="case-kind">Psicologia · cliente</span>
+                <h3>Bruna Mongelôs, psicóloga</h3>
+                <p>Site para psicóloga em Porto Alegre e online, com SEO local e agendamento de consulta pelo WhatsApp.</p>
+                <span class="link-arrow">Ver o site no ar <i class="ph ph-arrow-up-right" aria-hidden="true"></i></span>
+              </div>
             </a>
-            <button
-              type="button"
-              onclick="closeDemoModal()"
-              aria-label="Fechar"
-              style="
-                background: rgba(255, 255, 255, 0.12);
-                border: none;
-                color: #fff;
-                width: 34px;
-                height: 34px;
-                border-radius: 50%;
-                cursor: pointer;
-                font-weight: bold;
-                font-size: 16px;
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                transition: background 0.2s;
-              "
-            >
-              ✕
-            </button>
+            <a class="case reveal" style="--i: 1" href="https://juliana-soeiro.netlify.app" target="_blank" rel="noopener">
+              <div class="case-media">
+                <picture>
+                  <source srcset="images/webp/julianaprint.webp" type="image/webp" />
+                  <img src="images/julianaprint.png" alt="Página inicial do site da psicóloga e autora Juliana Soeiro" loading="lazy" width="1200" height="750" />
+                </picture>
+              </div>
+              <div class="case-body">
+                <span class="case-kind">Psicologia · cliente</span>
+                <h3>Juliana Soeiro, psicóloga e autora</h3>
+                <p>Página que reúne agendamento de terapia, newsletter e os textos da autora num só lugar.</p>
+                <span class="link-arrow">Ver o site no ar <i class="ph ph-arrow-up-right" aria-hidden="true"></i></span>
+              </div>
+            </a>
+            <div class="demo reveal">
+              <div class="case-media">
+                <picture>
+                  <source srcset="images/webp/clinicamedicaprint.webp" type="image/webp" />
+                  <img src="images/clinicamedicaprint.png" alt="Exemplo de site institucional para clínica médica" loading="lazy" width="1200" height="675" />
+                </picture>
+              </div>
+              <div class="demo-body">
+                <span class="case-kind">Exemplo para clínicas</span>
+                <h3>Clínica Médica &amp; Saúde</h3>
+                <p>Institucional para clínicas com especialidades médicas, corpo clínico e captação de pacientes por WhatsApp.</p>
+                <button
+                  class="btn btn-ghost"
+                  type="button"
+                  onclick="openDemoModal('demonstracoes/clinica-medica/index.html', 'Clínica Médica & Saúde')"
+                >
+                  Abrir exemplo <i class="ph ph-arrow-square-out" aria-hidden="true"></i>
+                </button>
+              </div>
+            </div>
           </div>
         </div>
-        <!-- Frame Container -->
-        <iframe
-          id="demoIframe"
-          src=""
-          title="Template Preview"
-          style="width: 100%; height: 100%; border: none; background: #fff"
-        ></iframe>
+      </section>
+
+      <section class="section process">
+        <div class="wrap">
+          <h2 class="reveal">Do <span class="nw">Raio-x</span> ao paciente atendido</h2>
+          <ol class="timeline">
+            <li class="reveal">
+              <span class="node"><i class="ph ph-magnifying-glass" aria-hidden="true"></i></span>
+              <h3>Raio-x grátis</h3>
+              <p>Você vê onde está perdendo paciente antes de decidir qualquer coisa.</p>
+            </li>
+            <li class="reveal" style="--i: 1">
+              <span class="node"><i class="ph ph-chats-circle" aria-hidden="true"></i></span>
+              <h3>Conversa de 15 minutos</h3>
+              <p>Mostro como ficaria na sua clínica e você testa no seu próprio celular.</p>
+            </li>
+            <li class="reveal" style="--i: 2">
+              <span class="node"><i class="ph ph-rocket-launch" aria-hidden="true"></i></span>
+              <h3>Implantação e acompanhamento</h3>
+              <p>Pronto em até 10 dias úteis. Depois, ajustes todo mês e um relatório com atendimentos, agendamentos e faltas.</p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="wrap about-grid">
+          <div class="about-photo reveal">
+            <picture>
+              <source srcset="images/webp/foto-bianca.webp" type="image/webp" />
+              <img src="images/foto-bianca.jpg" alt="Bianca Atti" loading="lazy" width="800" height="800" />
+            </picture>
+          </div>
+          <div class="about-text reveal" style="--i: 1">
+            <h2>Sou a Bianca Atti.</h2>
+            <p class="lead">
+              Sou desenvolvedora em Porto Alegre e trabalho com clínicas e profissionais de saúde. Eu automatizo a parte repetitiva do atendimento para a equipe ter mais tempo com o paciente.
+            </p>
+            <p>Você fala direto comigo, do Raio-x ao acompanhamento.</p>
+            <a
+              class="btn btn-ghost"
+              href="https://wa.me/5551993663009?text=Oi!%20Vi%20o%20seu%20portf%C3%B3lio%20e%20queria%20saber%20mais."
+              target="_blank"
+              rel="noopener"
+              ><i class="ph ph-whatsapp-logo" aria-hidden="true"></i>Conversar no WhatsApp</a
+            >
+          </div>
+        </div>
+      </section>
+
+      <section class="final">
+        <div class="wrap reveal">
+          <h2>Descubra onde sua clínica está perdendo paciente</h2>
+          <p class="lead">O Raio-x é grátis e fica pronto em poucos dias. Você recebe os 3 pontos que mais custam paciente e o que fazer em cada um.</p>
+          <a
+            class="btn btn-primary"
+            href="https://wa.me/5551993663009?text=Oi%20Bianca%2C%20quero%20o%20Raio-x%20do%20atendimento%20da%20minha%20cl%C3%ADnica."
+            target="_blank"
+            rel="noopener"
+            ><i class="ph ph-whatsapp-logo" aria-hidden="true"></i>Pedir Raio-x grátis</a
+          >
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-grid">
+          <div>
+            <span class="brand">Bianca Atti</span>
+            <p>Atendimento, agendamento e confirmações para clínicas. Também faço sites e sistemas para profissionais de saúde.</p>
+          </div>
+          <div class="footer-links">
+            <div>
+              <strong>Contato</strong>
+              <a href="https://wa.me/5551993663009?text=Oi!%20Vi%20o%20seu%20portf%C3%B3lio%20e%20queria%20saber%20mais." target="_blank" rel="noopener">WhatsApp</a>
+              <a href="mailto:bianca.atti@gmail.com">E-mail</a>
+            </div>
+            <div>
+              <strong>Atendimento</strong>
+              <span>100% remoto, Brasil</span>
+            </div>
+          </div>
+        </div>
+        <p class="copy">© Bianca Atti</p>
       </div>
-    </div>
+    </footer>
+
+    <a
+      class="wa-float"
+      href="https://wa.me/5551993663009?text=Oi!%20Vi%20o%20seu%20portf%C3%B3lio%20e%20queria%20saber%20mais."
+      target="_blank"
+      rel="noopener"
+      aria-label="Conversar no WhatsApp"
+      ><i class="ph ph-whatsapp-logo" aria-hidden="true"></i
+    ></a>
+
+    <dialog class="demo-modal" id="demoModal" aria-labelledby="demoModalTitle">
+      <div class="modal-bar">
+        <strong id="demoModalTitle">Exemplo</strong>
+        <div class="modal-actions">
+          <a class="icon-btn" id="demoModalNewTab" href="#" target="_blank" rel="noopener" aria-label="Abrir em nova aba"
+            ><i class="ph ph-arrow-square-out" aria-hidden="true"></i
+          ></a>
+          <button class="icon-btn" type="button" aria-label="Fechar" onclick="closeDemoModal()">
+            <i class="ph ph-x" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+      <iframe id="demoIframe" title="Exemplo de site para clínica" src="about:blank"></iframe>
+    </dialog>
 
     <script>
-      var previousActiveElement = null;
+      document.documentElement.classList.add("js");
 
+      var modal = document.getElementById("demoModal");
       function openDemoModal(url, title) {
-        previousActiveElement = document.activeElement;
         document.getElementById("demoIframe").src = url;
-        document.getElementById("demoModalTitle").innerText = title;
+        document.getElementById("demoModalTitle").textContent = title;
         document.getElementById("demoModalNewTab").href = url;
-        document.getElementById("demoModal").style.display = "flex";
-        document.body.style.overflow = "hidden";
-        setTimeout(function() {
-          var closeBtn = document.querySelector('#demoModal button[aria-label="Fechar"]');
-          if (closeBtn) closeBtn.focus();
-        }, 10);
+        modal.showModal();
       }
+      function closeDemoModal() { modal.close(); }
+      modal.addEventListener("close", function () { document.getElementById("demoIframe").src = "about:blank"; });
+      modal.addEventListener("click", function (e) { if (e.target === modal) modal.close(); });
 
-      function closeDemoModal() {
-        document.getElementById("demoModal").style.display = "none";
-        document.getElementById("demoIframe").src = "";
-        document.body.style.overflow = "auto";
-        if (previousActiveElement) previousActiveElement.focus();
+      // Entrada ao rolar: IntersectionObserver, sem listener de scroll.
+      if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) {
+            if (e.isIntersecting) { e.target.classList.add("visible"); io.unobserve(e.target); }
+          });
+        }, { threshold: 0.15, rootMargin: "0px 0px -40px 0px" });
+        document.querySelectorAll(".reveal").forEach(function (el) { io.observe(el); });
+      } else {
+        document.querySelectorAll(".reveal").forEach(function (el) { el.classList.add("visible"); });
       }
-
-      document.addEventListener("keydown", function (e) {
-        if (e.key === "Escape") closeDemoModal();
-      });
-
-      /* ── DELIGHT JS ──────────────────────────────────────────────── */
-      (function() {
-        var prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-        /* 0. Título rotativo (automações): parado em "toda semana" se reduzir movimento */
-        var rot = document.querySelectorAll('.rot > span');
-        if (rot.length && !prefersReduced) {
-          var ri = 0;
-          rot.forEach(function(s, i) { s.classList.toggle('on', i === 0); });
-          setInterval(function() {
-            rot[ri].classList.remove('on');
-            ri = (ri + 1) % rot.length;
-            rot[ri].classList.add('on');
-          }, 2000);
-        }
-        var hasHover = window.matchMedia('(hover: hover)').matches;
-
-        /* 1. Custom cursor */
-        if (hasHover && !prefersReduced) {
-          var dot  = document.createElement('div'); dot.id  = 'cursor-dot';
-          var ring = document.createElement('div'); ring.id = 'cursor-ring';
-          document.body.appendChild(dot);
-          document.body.appendChild(ring);
-          var mx = -100, my = -100, rx = -100, ry = -100;
-          document.addEventListener('mousemove', function(e) {
-            mx = e.clientX; my = e.clientY;
-            dot.style.left  = mx + 'px';
-            dot.style.top   = my + 'px';
-          });
-          (function lerp() {
-            rx += (mx - rx) * 0.12;
-            ry += (my - ry) * 0.12;
-            ring.style.left = rx + 'px';
-            ring.style.top  = ry + 'px';
-            requestAnimationFrame(lerp);
-          })();
-          var ctaEls = document.querySelectorAll('a, button, [onclick]');
-          ctaEls.forEach(function(el) {
-            el.addEventListener('mouseenter', function() { document.body.classList.add('cursor-grow'); });
-            el.addEventListener('mouseleave', function() { document.body.classList.remove('cursor-grow'); });
-          });
-        }
-
-        /* 2. Scroll reveal — tag section inner wrappers, skip hero */
-        if (!prefersReduced) {
-          var revealTargets = document.querySelectorAll(
-            '.svc-grid > div, .ad-grid > div, .steps-grid > div, .proj-grid > article, .about-grid > div'
-          );
-          revealTargets.forEach(function(el, i) {
-            el.classList.add('reveal');
-            if (i % 3 === 1) el.classList.add('reveal-delay-1');
-            if (i % 3 === 2) el.classList.add('reveal-delay-2');
-          });
-          var revealObs = new IntersectionObserver(function(entries) {
-            entries.forEach(function(entry) {
-              if (entry.isIntersecting) {
-                entry.target.classList.add('visible');
-                revealObs.unobserve(entry.target);
-              }
-            });
-          }, { threshold: 0.12 });
-          document.querySelectorAll('.reveal').forEach(function(el) { revealObs.observe(el); });
-        }
-
-        /* 3. Status dot — add class for pulse-ring keyframe */
-        var statusDot = document.querySelector('.status-dot');
-        if (!statusDot) {
-          /* Find the green dot by its inline style and add the class */
-          document.querySelectorAll('span').forEach(function(s) {
-            if (s.style.background === 'rgb(22, 181, 106)' || s.style.background === '#16b56a') {
-              s.classList.add('status-dot');
-            }
-          });
-        }
-
-        /* 4. Step number bounce on viewport entry */
-        if (!prefersReduced) {
-          var stepNums = document.querySelectorAll('.steps-grid > div > div:first-child');
-          stepNums.forEach(function(el) { el.classList.add('step-num'); });
-          var stepObs = new IntersectionObserver(function(entries) {
-            entries.forEach(function(entry, idx) {
-              if (entry.isIntersecting) {
-                var delay = idx * 120;
-                setTimeout(function() {
-                  entry.target.classList.add('popped');
-                }, delay);
-                stepObs.unobserve(entry.target);
-              }
-            });
-          }, { threshold: 0.5 });
-          stepNums.forEach(function(el) { stepObs.observe(el); });
-        }
-
-        /* 5. WA float button first-visit greeting */
-        if (!prefersReduced) {
-          var waFloat = document.querySelector('a.hv-lift[aria-label="Falar no WhatsApp"]');
-          if (waFloat && !sessionStorage.getItem('wa-greeted')) {
-            var label = document.createElement('span');
-            label.className = 'wa-float-label';
-            label.textContent = 'Falar agora →';
-            waFloat.appendChild(label);
-            var greetObs = new IntersectionObserver(function(entries) {
-              if (entries[0].isIntersecting) {
-                setTimeout(function() {
-                  waFloat.classList.add('wa-float-greet');
-                  sessionStorage.setItem('wa-greeted', '1');
-                  setTimeout(function() {
-                    waFloat.classList.remove('wa-float-greet');
-                  }, 4000);
-                }, 1200);
-                greetObs.disconnect();
-              }
-            }, { threshold: 0.1 });
-            greetObs.observe(waFloat);
-          }
-        }
-      })();
     </script>
   </body>
 </html>
