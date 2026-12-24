@@ -1,0 +1,159 @@
+<!doctype html>
+<!-- Raio-x de exemplo. Clínica, números e avaliação inventados. Estrutura: Raio-x-do-atendimento/MODELO.md, parte B. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Exemplo de Raio-x do atendimento | Bianca Atti</title>
+    <meta name="description" content="Veja como é a página que sua clínica recebe no Raio-x do atendimento. Exemplo com clínica fictícia." />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#0b6b5b" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b6b5b'/%3E%3Ctext x='16' y='23' font-family='sans-serif' font-size='20' font-weight='800' fill='%23ffffff' text-anchor='middle'%3EB%3C/text%3E%3C/svg%3E" />
+    <style>
+      :root {
+        --bg: #f1f6f3; --surface: #ffffff; --tint: #e4f1ec; --ink: #0f1f1a; --body: #43534d; --muted: #5b6b65;
+        --line: #e1e9e5; --accent: #0b6b5b; --accent-strong: #073d34; --accent-ink: #ffffff;
+        --notice: #fff3d6; --notice-ink: #5a3d00;
+        --display: "Bricolage Grotesque", system-ui, sans-serif; --text: "Manrope", system-ui, sans-serif;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0b1411; --surface: #111d19; --tint: #162c25; --ink: #eef4f1; --body: #bccbc5; --muted: #98a8a1;
+          --line: #21342e; --accent: #4cc3a3; --accent-strong: #8ee0c8; --accent-ink: #052019;
+          --notice: #3a2c0c; --notice-ink: #ffe2a3;
+        }
+      }
+      *, *::before, *::after { box-sizing: border-box; }
+      body { margin: 0; background: var(--bg); color: var(--body); font: 17px/1.6 var(--text); -webkit-font-smoothing: antialiased; }
+      h1, h2, h3 { font-family: var(--display); color: var(--ink); margin: 0; letter-spacing: -0.02em; text-wrap: balance; }
+      h1 { font-size: clamp(2rem, 5vw, 2.75rem); line-height: 1.06; font-weight: 800; }
+      h2 { font-size: 1.5rem; line-height: 1.2; font-weight: 800; }
+      h3 { font-size: 1.3rem; line-height: 1.25; font-weight: 700; }
+      p, dl, dd, ol, blockquote { margin: 0; }
+      a { color: inherit; }
+      :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+
+      .notice { position: sticky; top: 0; z-index: 2; background: var(--notice); color: var(--notice-ink); text-align: center; font-size: 15px; font-weight: 600; padding: 10px 20px; }
+      .page { max-width: 780px; margin: 0 auto; padding: 24px 20px 72px; }
+      .back { display: inline-block; padding: 10px 0; font-weight: 600; font-size: 15px; color: var(--accent); text-decoration: none; }
+      .back:hover { text-decoration: underline; }
+      .sheet { margin-top: 12px; background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 48px; }
+      .sheet > section { margin-top: 48px; }
+      .by { margin-top: 12px; color: var(--muted); font-size: 15px; }
+      .intro { margin-top: 24px; }
+
+      .facts { margin-top: 18px; border-top: 1px solid var(--line); }
+      .facts div { display: grid; grid-template-columns: 200px 1fr; gap: 4px 24px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+      .facts dt { color: var(--muted); font-size: 15px; }
+      .facts dd { color: var(--ink); font-weight: 600; }
+
+      .points { list-style: none; padding: 0; margin-top: 24px; display: grid; gap: 40px; }
+      .points li { display: grid; grid-template-columns: 40px 1fr; gap: 0 16px; }
+      .num { font: 800 1.9rem/1 var(--display); color: var(--accent); }
+      .points p { margin-top: 10px; }
+      .points blockquote { margin-top: 14px; color: var(--ink); font-weight: 600; }
+      .points blockquote small { display: block; font-weight: 500; font-size: 14px; color: var(--muted); }
+      .points .do { margin-top: 16px; background: var(--tint); border-radius: 12px; padding: 14px 18px; color: var(--ink); }
+
+      .cost { background: linear-gradient(150deg, #0b6b5b, #073d34); color: #d3e8df; border-radius: 20px; padding: 32px; }
+      .cost h2 { color: #ffffff; }
+      .cost .range { margin-top: 14px; font: 800 clamp(1.6rem, 5vw, 2.2rem)/1.15 var(--display); color: #ffffff; letter-spacing: -0.02em; }
+      .cost p { margin-top: 12px; }
+      .cost small { display: block; margin-top: 14px; font-size: 14px; }
+
+      .next p { margin-top: 12px; }
+      .cta { margin-top: 24px; background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 40px 48px; }
+      .cta p { margin-top: 10px; }
+      .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; margin-top: 22px; padding: 0 26px; border-radius: 999px; background: var(--accent); color: var(--accent-ink); font-weight: 700; font-size: 16px; text-decoration: none; }
+      .btn:hover { background: var(--accent-strong); }
+
+      @media (max-width: 640px) {
+        body { font-size: 16px; }
+        .sheet, .cta { padding: 28px 22px; }
+        .facts div { grid-template-columns: 1fr; }
+        .points li { grid-template-columns: 1fr; gap: 8px; }
+        .cost { padding: 26px 22px; }
+        .btn { width: 100%; padding: 0 16px; }
+      }
+    </style>
+    <script data-goatcounter="https://biancaatti.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+  </head>
+  <body>
+    <p class="notice" role="note">Exemplo: a clínica, os números e a avaliação são fictícios.</p>
+    <div class="page">
+      <a class="back" href="../">Voltar para biancaatti.com</a>
+      <main>
+        <article class="sheet">
+          <h1>Raio-x do atendimento da Clínica Exemplo</h1>
+          <p class="by">Preparado por Bianca Atti</p>
+          <p class="intro">
+            Olhei o atendimento de vocês do jeito que um paciente novo olha: pelo Google, pelo Instagram e mandando uma mensagem no WhatsApp. A nota no Google é alta e os pacientes elogiam o cuidado da equipe. Aqui estão os 3 pontos onde a clínica pode estar perdendo paciente, e o que dá para fazer em cada um.
+          </p>
+
+          <section>
+            <h2>O que eu vi</h2>
+            <dl class="facts">
+              <div><dt>Nota no Google</dt><dd>4,7 com 132 avaliações</dd></div>
+              <div><dt>Mensagem enviada</dt><dd>Terça-feira, às 20h15</dd></div>
+              <div><dt>Primeira resposta</dt><dd>Quarta-feira, às 10h40, de uma pessoa da recepção</dd></div>
+              <div><dt>Valor e horário</dt><dd>Não informados na primeira resposta</dd></div>
+            </dl>
+          </section>
+
+          <section>
+            <h2>Os 3 pontos</h2>
+            <ol class="points">
+              <li>
+                <span class="num" aria-hidden="true">1</span>
+                <div>
+                  <h3>Quem chama à noite espera até o dia seguinte</h3>
+                  <p>Minha mensagem ficou mais de 14 horas sem resposta. Nesse tempo, o paciente pode chamar outra clínica e marcar com quem respondeu primeiro.</p>
+                  <blockquote>“Atendimento ótimo, mas demoraram um dia para me responder.” <small>Avaliação inventada para este exemplo</small></blockquote>
+                  <p class="do"><strong>O que dá para fazer:</strong> responder na hora, a qualquer hora, e já oferecer os horários livres.</p>
+                </div>
+              </li>
+              <li>
+                <span class="num" aria-hidden="true">2</span>
+                <div>
+                  <h3>O paciente precisa insistir para saber o básico</h3>
+                  <p>Perguntei o valor da consulta e se havia horário na semana seguinte. A primeira resposta pediu meu nome e meu convênio. Foram 5 mensagens até eu saber as duas coisas.</p>
+                  <p class="do"><strong>O que dá para fazer:</strong> responder valor, convênios e horários livres na primeira mensagem.</p>
+                </div>
+              </li>
+              <li>
+                <span class="num" aria-hidden="true">3</span>
+                <div>
+                  <h3>O paciente precisa caçar o contato</h3>
+                  <p>O site não tem botão de WhatsApp, e a bio do Instagram não tem link. Encontrei o número só no perfil do Google.</p>
+                  <p class="do"><strong>O que dá para fazer:</strong> colocar um botão de WhatsApp visível no site e o link na bio do Instagram.</p>
+                </div>
+              </li>
+            </ol>
+          </section>
+
+          <section class="cost">
+            <h2>Quanto isso pode custar</h2>
+            <p class="range">Entre R$&nbsp;7.200 e R$&nbsp;9.600 por mês</p>
+            <p>É o que representa cada 10% de faltas ou de pacientes que desistem de esperar, em uma clínica com 4 profissionais e cerca de 480 consultas por mês.</p>
+            <small>Estimativa: 48 consultas por mês, com valor médio entre R$&nbsp;150 e R$&nbsp;200.</small>
+          </section>
+
+          <section class="next">
+            <h2>Próximo passo</h2>
+            <p>Se fizer sentido, te mostro em 15 minutos como ficaria o atendimento de vocês respondendo na hora, agendando e confirmando as consultas, sempre com alguém da equipe aprovando o que foge do padrão. Você pode testar no seu próprio celular.</p>
+          </section>
+        </article>
+
+        <section class="cta">
+          <h2>Quer ver o da sua clínica?</h2>
+          <p>É grátis e sem compromisso. Me chama no WhatsApp com o nome da clínica.</p>
+          <a class="btn" data-goatcounter-click="raio-x-exemplo" data-goatcounter-title="Raio-x: página de exemplo" href="https://wa.me/5551993663009?text=Oi%20Bianca%2C%20quero%20o%20Raio-x%20do%20atendimento.%20O%20nome%20da%20minha%20cl%C3%ADnica%20%C3%A9%3A%20" target="_blank" rel="noopener">Pedir Raio-x do atendimento</a>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>
