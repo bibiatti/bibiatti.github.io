@@ -18,6 +18,7 @@
         --bg: #f1f6f3; --surface: #ffffff; --tint: #e4f1ec; --ink: #0f1f1a; --body: #43534d; --muted: #5b6b65;
         --line: #e1e9e5; --accent: #0b6b5b; --accent-strong: #073d34; --accent-ink: #ffffff;
         --notice: #fff3d6; --notice-ink: #5a3d00;
+        --chat-bg: #ece5dd; --bubble-in: #ffffff; --bubble-out: #d9fdd3; --bubble-ink: #111b21; --star-off: #bccdc6;
         --display: "Bricolage Grotesque", system-ui, sans-serif; --text: "Manrope", system-ui, sans-serif;
       }
       @media (prefers-color-scheme: dark) {
@@ -25,6 +26,7 @@
           --bg: #0b1411; --surface: #111d19; --tint: #162c25; --ink: #eef4f1; --body: #bccbc5; --muted: #98a8a1;
           --line: #21342e; --accent: #4cc3a3; --accent-strong: #8ee0c8; --accent-ink: #052019;
           --notice: #3a2c0c; --notice-ink: #ffe2a3;
+          --chat-bg: #0b141a; --bubble-in: #1f2c33; --bubble-out: #005c4b; --bubble-ink: #e9edef; --star-off: #3d544c;
         }
       }
       *, *::before, *::after { box-sizing: border-box; }
@@ -43,8 +45,21 @@
       .back:hover { text-decoration: underline; }
       .sheet { margin-top: 12px; background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 48px; }
       .sheet > section { margin-top: 48px; }
+      .for { display: flex; align-items: center; gap: 14px; margin-bottom: 28px; }
+      .for svg { flex: none; width: 52px; height: 52px; }
+      .for p { font-size: 15px; line-height: 1.4; color: var(--muted); }
+      .for strong { display: block; font: 700 1.15rem/1.3 var(--display); color: var(--ink); }
       .by { margin-top: 12px; color: var(--muted); font-size: 15px; }
       .intro { margin-top: 24px; }
+
+      .good { display: grid; grid-template-columns: auto 1fr; gap: 20px 40px; align-items: center; background: var(--tint); border-radius: 20px; padding: 32px; }
+      .good h2 { grid-column: 1 / -1; }
+      .score { font: 800 4.5rem/0.9 var(--display); color: var(--accent); letter-spacing: -0.03em; }
+      .score small { display: block; margin-top: 12px; font: 500 15px/1.4 var(--text); letter-spacing: 0; color: var(--body); }
+      /* --nota pinta as estrelas: 4.7 de 5 */
+      .stars { display: block; width: max-content; margin-top: 14px; font: 400 26px/1 system-ui, sans-serif; letter-spacing: 0; background: linear-gradient(90deg, #e39a00 calc(var(--nota) / 5 * 100%), var(--star-off) 0); -webkit-background-clip: text; background-clip: text; color: transparent; }
+      .good ul { margin: 0; padding: 0 0 0 20px; display: grid; gap: 8px; color: var(--ink); }
+      .good li::marker { color: var(--accent); }
 
       .facts { margin-top: 18px; border-top: 1px solid var(--line); }
       .facts div { display: grid; grid-template-columns: 200px 1fr; gap: 4px 24px; padding: 14px 0; border-bottom: 1px solid var(--line); }
@@ -57,7 +72,37 @@
       .points p { margin-top: 10px; }
       .points blockquote { margin-top: 14px; color: var(--ink); font-weight: 600; }
       .points blockquote small { display: block; font-weight: 500; font-size: 14px; color: var(--muted); }
-      .points .do { margin-top: 16px; background: var(--tint); border-radius: 12px; padding: 14px 18px; color: var(--ink); }
+      .change { margin-top: 18px; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+      .change div { display: grid; grid-template-columns: 150px 1fr; gap: 2px 20px; padding: 14px 18px; }
+      .change div + div { border-top: 1px solid var(--line); }
+      .change dt { font-size: 15px; font-weight: 600; color: var(--muted); }
+      .change .gain { background: var(--tint); }
+      .change .gain dt { color: var(--accent); }
+      .change .gain dd { color: var(--ink); font-weight: 600; }
+
+      .sim { display: grid; grid-template-columns: 1fr 330px; gap: 32px; align-items: center; }
+      .sim > div:first-child p { margin-top: 12px; }
+      .chat { border: 1px solid var(--line); border-radius: 20px; overflow: hidden; background: var(--chat-bg); }
+      .chat-top { padding: 14px 16px; background: #075e54; color: #ffffff; font-weight: 700; font-size: 15px; line-height: 1.35; }
+      .chat-top small { display: block; font-weight: 500; font-size: 13px; }
+      .chat ol { list-style: none; margin: 0; padding: 16px 12px 18px; display: flex; flex-direction: column; gap: 8px; }
+      .chat li { max-width: 86%; padding: 8px 12px 6px; border-radius: 12px; font-size: 15px; line-height: 1.4; color: var(--bubble-ink); }
+      .chat time { display: block; text-align: right; font-size: 12px; opacity: 0.75; }
+      .chat .in { align-self: flex-start; background: var(--bubble-in); border-top-left-radius: 4px; }
+      .chat .out { align-self: flex-end; background: var(--bubble-out); border-top-right-radius: 4px; }
+      .replay { display: block; min-height: 44px; margin: 6px auto 0; padding: 0 16px; border: 0; background: none; color: var(--accent); font: 600 15px var(--text); cursor: pointer; }
+      .replay:hover { text-decoration: underline; }
+      .replay[hidden] { display: none; }
+      /* As mensagens guardam o lugar desde o começo, para a página não pular. */
+      @media screen {
+        .chat li { position: relative; transition: opacity 0.3s ease-out, transform 0.3s ease-out; }
+        .playing li:not(.on) { opacity: 0; transform: translateY(8px); transition: none; }
+        .playing li.typing { opacity: 1; transform: none; background: none; color: transparent; }
+        .playing li.typing time { opacity: 0; }
+        .playing li.typing::before { content: "digitando..."; position: absolute; top: 0; right: 0; padding: 8px 14px; border-radius: 12px 4px 12px 12px; background: var(--bubble-out); color: var(--bubble-ink); }
+        .playing + .replay { visibility: hidden; }
+      }
+      .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
       .cost { background: linear-gradient(150deg, #0b6b5b, #073d34); color: #d3e8df; border-radius: 20px; padding: 32px; }
       .cost h2 { color: #ffffff; }
@@ -76,6 +121,9 @@
         .sheet, .cta { padding: 28px 22px; }
         .facts div { grid-template-columns: 1fr; }
         .points li { grid-template-columns: 1fr; gap: 8px; }
+        .good { grid-template-columns: 1fr; padding: 26px 22px; }
+        .change div { grid-template-columns: 1fr; }
+        .sim { grid-template-columns: 1fr; gap: 24px; }
         .cost { padding: 26px 22px; }
         .btn { width: 100%; padding: 0 16px; }
       }
@@ -83,21 +131,34 @@
     <script data-goatcounter="https://biancaatti.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
   </head>
   <body>
-    <p class="notice" role="note">Exemplo: a clínica, os números e a avaliação são fictícios.</p>
+    <p class="notice" role="note">Exemplo: a clínica, as pessoas, os números e a conversa são fictícios.</p>
     <div class="page">
       <a class="back" href="../">Voltar para biancaatti.com</a>
       <main>
         <article class="sheet">
+          <div class="for">
+            <svg viewBox="0 0 52 52" aria-hidden="true"><rect width="52" height="52" rx="14" fill="#2f5d8a"/><path d="M26 14v24M14 26h24" stroke="#fff" stroke-width="7" stroke-linecap="round"/></svg>
+            <p>Preparado para <strong>Clínica Exemplo</strong> Dra. Helena, responsável pela clínica</p>
+          </div>
           <h1>Raio-x do atendimento da Clínica Exemplo</h1>
-          <p class="by">Preparado por Bianca Atti</p>
+          <p class="by">Por Bianca Atti, em dezembro de 2026</p>
           <p class="intro">
-            Olhei o atendimento de vocês do jeito que um paciente novo olha: pelo Google, pelo Instagram e mandando uma mensagem no WhatsApp. A nota no Google é alta e os pacientes elogiam o cuidado da equipe. Aqui estão os 3 pontos onde a clínica pode estar perdendo paciente, e o que dá para fazer em cada um.
+            Dra. Helena, olhei o atendimento de vocês do jeito que um paciente novo olha: pelo Google, pelo Instagram e mandando uma mensagem no WhatsApp. A base é boa. Aqui estão os 3 pontos onde a clínica pode estar perdendo paciente, o que dá para fazer em cada um e o que vocês ganham com isso.
           </p>
 
+          <section class="good">
+            <h2>O que já funciona</h2>
+            <p class="score">4,7<span class="stars" style="--nota: 4.7" aria-hidden="true">★★★★★</span><small>no Google, com 132 avaliações</small></p>
+            <ul>
+              <li>Pacientes elogiam o cuidado da equipe</li>
+              <li>4 profissionais atendendo</li>
+              <li>Perfil do Google com endereço, horário e WhatsApp</li>
+            </ul>
+          </section>
+
           <section>
-            <h2>O que eu vi</h2>
+            <h2>O teste que eu fiz no WhatsApp</h2>
             <dl class="facts">
-              <div><dt>Nota no Google</dt><dd>4,7 com 132 avaliações</dd></div>
               <div><dt>Mensagem enviada</dt><dd>Terça-feira, às 20h15</dd></div>
               <div><dt>Primeira resposta</dt><dd>Quarta-feira, às 10h40, de uma pessoa da recepção</dd></div>
               <div><dt>Valor e horário</dt><dd>Não informados na primeira resposta</dd></div>
@@ -111,28 +172,57 @@
                 <span class="num" aria-hidden="true">1</span>
                 <div>
                   <h3>Quem chama à noite espera até o dia seguinte</h3>
-                  <p>Minha mensagem ficou mais de 14 horas sem resposta. Nesse tempo, o paciente pode chamar outra clínica e marcar com quem respondeu primeiro.</p>
                   <blockquote>“Atendimento ótimo, mas demoraram um dia para me responder.” <small>Avaliação inventada para este exemplo</small></blockquote>
-                  <p class="do"><strong>O que dá para fazer:</strong> responder na hora, a qualquer hora, e já oferecer os horários livres.</p>
+                  <dl class="change">
+                    <div><dt>Como está hoje</dt><dd>Minha mensagem ficou mais de 14 horas sem resposta.</dd></div>
+                    <div><dt>Com a melhoria</dt><dd>Resposta na hora, a qualquer hora, já com os horários livres.</dd></div>
+                    <div class="gain"><dt>O que você ganha</dt><dd>O paciente é atendido enquanto ainda está decidindo, antes de chamar outra clínica.</dd></div>
+                  </dl>
                 </div>
               </li>
               <li>
                 <span class="num" aria-hidden="true">2</span>
                 <div>
                   <h3>O paciente precisa insistir para saber o básico</h3>
-                  <p>Perguntei o valor da consulta e se havia horário na semana seguinte. A primeira resposta pediu meu nome e meu convênio. Foram 5 mensagens até eu saber as duas coisas.</p>
-                  <p class="do"><strong>O que dá para fazer:</strong> responder valor, convênios e horários livres na primeira mensagem.</p>
+                  <dl class="change">
+                    <div><dt>Como está hoje</dt><dd>Foram 5 mensagens até eu saber o valor da consulta e se havia horário.</dd></div>
+                    <div><dt>Com a melhoria</dt><dd>Valor, convênios e horários livres logo na primeira resposta.</dd></div>
+                    <div class="gain"><dt>O que você ganha</dt><dd>Menos idas e vindas, e a recepção com mais tempo para quem está no balcão.</dd></div>
+                  </dl>
                 </div>
               </li>
               <li>
                 <span class="num" aria-hidden="true">3</span>
                 <div>
                   <h3>O paciente precisa caçar o contato</h3>
-                  <p>O site não tem botão de WhatsApp, e a bio do Instagram não tem link. Encontrei o número só no perfil do Google.</p>
-                  <p class="do"><strong>O que dá para fazer:</strong> colocar um botão de WhatsApp visível no site e o link na bio do Instagram.</p>
+                  <dl class="change">
+                    <div><dt>Como está hoje</dt><dd>O site não tem botão de WhatsApp, e a bio do Instagram não tem link. Só achei o número no Google.</dd></div>
+                    <div><dt>Com a melhoria</dt><dd>Botão de WhatsApp visível no site e link na bio do Instagram.</dd></div>
+                    <div class="gain"><dt>O que você ganha</dt><dd>Quem chega pelo site ou pelo Instagram fala com a clínica em um toque.</dd></div>
+                  </dl>
                 </div>
               </li>
             </ol>
+          </section>
+
+          <section class="sim">
+            <div>
+              <h2>A mesma mensagem, respondida na hora</h2>
+              <p>Esta é uma simulação de como a minha pergunta de terça à noite poderia ter sido atendida.</p>
+              <p>Se o paciente fala de dor, urgência ou qualquer assunto fora do padrão, a conversa vai para uma pessoa da equipe.</p>
+            </div>
+            <div>
+            <div class="chat">
+              <p class="chat-top">Clínica Exemplo <small>Simulação, terça-feira à noite</small></p>
+              <ol>
+                <li class="in"><span class="sr">Paciente: </span>Oi, boa noite! Queria saber o valor da consulta e se vocês têm horário na próxima semana.<time>20:15</time></li>
+                <li class="out"><span class="sr">Clínica: </span>Boa noite! A consulta particular custa R$&nbsp;180. Na próxima semana tenho terça às 10h ou quinta às 15h. Qual fica melhor?<time>20:15</time></li>
+                <li class="in"><span class="sr">Paciente: </span>Quinta às 15h<time>20:17</time></li>
+                <li class="out"><span class="sr">Clínica: </span>Combinado! Reservei quinta às 15h. Na quarta eu te mando uma mensagem para confirmar.<time>20:17</time></li>
+              </ol>
+            </div>
+            <button class="replay" type="button" hidden>Ver de novo</button>
+            </div>
           </section>
 
           <section class="cost">
@@ -155,5 +245,36 @@
         </section>
       </main>
     </div>
+    <script>
+      // Conversa simulada: toca uma vez ao aparecer na tela. Sem JS ou com animações desativadas, fica completa.
+      (() => {
+        const chat = document.querySelector(".chat"), replay = document.querySelector(".replay");
+        if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        const items = [...chat.querySelectorAll("li")];
+        const wait = (ms) => new Promise((ok) => setTimeout(ok, ms));
+        async function play() {
+          items.forEach((li) => li.classList.remove("on", "typing"));
+          chat.classList.add("playing");
+          for (const li of items) {
+            await wait(700);
+            if (li.classList.contains("out")) {
+              li.classList.add("typing");
+              await wait(1400);
+              li.classList.remove("typing");
+            }
+            li.classList.add("on");
+          }
+          await wait(400);
+          chat.classList.remove("playing");
+        }
+        replay.hidden = false;
+        replay.addEventListener("click", play);
+        chat.classList.add("playing");
+        const seen = new IntersectionObserver(([e]) => {
+          if (e.isIntersecting) { seen.disconnect(); play(); }
+        }, { threshold: 0.35 });
+        seen.observe(chat);
+      })();
+    </script>
   </body>
 </html>
